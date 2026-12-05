@@ -176,10 +176,14 @@ function openClinic(id) {
           `<div class="doctor"><div class="av">${dr.n.split(' ').map(w=>w[0]).slice(-2).join('')}</div><div><b>${dr.n}</b><span>${dr.s}</span></div></div>`).join('')}</div></div>
       <div class="modal-section"><h4>Что включено</h4><p>${d.info}</p></div>
       <div class="modal-cta">
-        <button class="btn btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Записаться в клинику</button>
+        <button class="btn btn-primary" id="modal-contact">Связаться с менеджером</button>
         <button class="btn btn-ghost" id="modal-ask-ai">Спросить ИИ об этой клинике</button>
       </div>
     </div>`;
+  $('#modal-contact').addEventListener('click', () => {
+    closeModal(); openChat();
+    sendChat(`Хочу записаться в ${c.name} (${s.name})`);
+  });
   $('#modal-ask-ai').addEventListener('click', () => {
     closeModal(); openChat();
     sendChat(`Расскажи подробнее про ${c.name} (${s.name} в ${c.city})`);
@@ -338,23 +342,9 @@ $('#chat-quick').innerHTML = [
 ].map(q => `<button type="button">${q}</button>`).join('');
 $$('#chat-quick button').forEach(b => b.addEventListener('click', () => sendChat(b.textContent)));
 
-/* ═══════════ BOOKING FORM ═══════════ */
-function initBookingForm() {
-  $('#booking-service').innerHTML = '<option value="">Выберите услугу…</option>' +
-    SERVICES.map(s => `<option value="${s.id}">${s.icon} ${s.name}</option>`).join('');
-  $('#booking-country').innerHTML = '<option value="">Страна (неважно)</option>' +
-    COUNTRIES.map(c => `<option value="${c.id}">${c.flag} ${c.name}</option>`).join('');
-  $('#booking-form').addEventListener('submit', e => {
-    e.preventDefault();
-    $('#form-note').textContent = '✓ Заявка отправлена! Менеджер свяжется с вами в течение часа.';
-    e.target.reset();
-  });
-}
-
 /* ═══════════ INIT ═══════════ */
 renderCountries();
 renderServices();
 renderFilters();
 renderClinics();
-initBookingForm();
 observeReveals();
