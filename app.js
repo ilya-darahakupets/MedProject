@@ -342,6 +342,11 @@ $('#chat-quick').innerHTML = [
 ].map(q => `<button type="button">${q}</button>`).join('');
 $$('#chat-quick button').forEach(b => b.addEventListener('click', () => sendChat(b.textContent)));
 
+/* ═══════════ NAV SCROLLED STATE ═══════════ */
+addEventListener('scroll', () => {
+  $('#nav')?.classList.toggle('scrolled', scrollY > 24);
+}, { passive: true });
+
 /* ═══════════ INIT ═══════════ */
 renderCountries();
 renderServices();
