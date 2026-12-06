@@ -218,9 +218,6 @@ function openClinic(id) {
       <div class="modal-section"><h4>${t('modal.about')}</h4><p>${desc}</p></div>
       <div class="modal-section"><h4>${t('modal.procedures')}</h4>
         <ul>${d.procedures.map(p => `<li>${p}</li>`).join('')}</ul></div>
-      <div class="modal-section"><h4>${t('modal.doctors')}</h4>
-        <div class="doctors">${d.doctors.map(dr =>
-          `<div class="doctor"><div class="av">${dr.n.split(' ').map(w=>w[0]).slice(-2).join('')}</div><div><b>${dr.n}</b><span>${dr.s}</span></div></div>`).join('')}</div></div>
       <div class="modal-section"><h4>${t('modal.included')}</h4><p>${d.info}</p></div>
       <div class="modal-cta">
         <button class="btn btn-primary" id="modal-contact">${t('modal.contact')}</button>
