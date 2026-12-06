@@ -16,17 +16,20 @@
 <header class="nav" id="nav">
   <a class="logo" href="#top">WorldMed</a>
   <nav class="nav-links">
-    <a href="#countries">Страны</a>
-    <a href="#services">Услуги</a>
-    <a href="#clinics">Клиники</a>
-    <a href="#how">Как это работает</a>
+    <a href="#countries" data-i18n="nav.countries">Страны</a>
+    <a href="#services" data-i18n="nav.services">Услуги</a>
+    <a href="#clinics" data-i18n="nav.clinics">Клиники</a>
+    <a href="#how" data-i18n="nav.how">Как это работает</a>
   </nav>
   <div class="nav-right">
     <div class="theme-switch" title="Оформление">
       <button data-theme-btn="porcelain" class="active" title="Porcelain"></button>
       <button data-theme-btn="graphite" title="Graphite"></button>
-      <button data-theme-btn="clinical" title="Clinical"></button>
-      <button data-theme-btn="aurora" title="Aurora"></button>
+    </div>
+    <div class="lang-switch">
+      <button data-lang="ru" class="active">RU</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="tr">TR</button>
     </div>
   </div>
 </header>
@@ -34,40 +37,40 @@
 <!-- ══ HERO ══ -->
 <section class="hero" id="top">
   <div class="hero-inner">
-    <p class="hero-kicker reveal">Медицина без границ</p>
+    <p class="hero-kicker reveal" data-i18n="hero.kicker">Медицина без границ</p>
     <h1 class="hero-title">
-      <span class="line reveal">Лечитесь в 5 странах</span>
-      <span class="line reveal">за полцены</span>
+      <span class="line reveal" data-i18n="hero.t1">Лечитесь в 5 странах</span>
+      <span class="line reveal" data-i18n="hero.t2">за полцены</span>
     </h1>
-    <p class="hero-sub reveal">Аккредитованные клиники Египта, Турции, Казахстана, Вьетнама и Индии. Спросите ИИ-ассистента — он подберёт клинику под вашу задачу.</p>
+    <p class="hero-sub reveal" data-i18n="hero.sub">Аккредитированные клиники Египта, Турции, Казахстана, Вьетнама и Индии. Спросите ИИ-ассистента — он подберёт клинику под вашу задачу.</p>
     <div class="hero-cta reveal">
-      <button class="btn btn-primary" id="hero-chat-btn">Спросить ИИ</button>
-      <a href="#countries" class="btn btn-ghost">Смотреть страны</a>
+      <button class="btn btn-primary" id="hero-chat-btn" data-i18n="hero.cta1">Спросить ИИ</button>
+      <a href="#countries" class="btn btn-ghost" data-i18n="hero.cta2">Смотреть страны</a>
     </div>
     <div class="hero-stats reveal">
-      <div><b data-count="40">0</b><span>клиник</span></div>
-      <div><b data-count="5">0</b><span>стран</span></div>
-      <div><b data-count="70">0</b><span>% экономии</span></div>
-      <div><b data-count="98">0</b><span>% довольных</span></div>
+      <div><b data-count="40">0</b><span data-i18n="stats.clinics">клиник</span></div>
+      <div><b data-count="5">0</b><span data-i18n="stats.countries">стран</span></div>
+      <div><b data-count="70">0</b><span data-i18n="stats.save">экономии</span></div>
+      <div><b data-count="98">0</b><span data-i18n="stats.happy">довольных</span></div>
     </div>
   </div>
-  <div class="scroll-hint">Листайте</div>
+  <div class="scroll-hint" data-i18n="hero.scroll">Листайте</div>
 </section>
 
 <!-- ══ MARQUEE ══ -->
 <div class="marquee">
   <div class="marquee-track">
-    <span>Онкология · Трансплантация волос · Стоматология · Офтальмология · Ортопедия · ЭКО · Пластическая хирургия · Кардиология ·&nbsp;</span>
-    <span>Онкология · Трансплантация волос · Стоматология · Офтальмология · Ортопедия · ЭКО · Пластическая хирургия · Кардиология ·&nbsp;</span>
+    <span data-i18n="marquee">Онкология · Трансплантация волос · Стоматология · Офтальмология · Ортопедия · ЭКО · Пластическая хирургия · Кардиология ·&nbsp;</span>
+    <span data-i18n="marquee">Онкология · Трансплантация волос · Стоматология · Офтальмология · Ортопедия · ЭКО · Пластическая хирургия · Кардиология ·&nbsp;</span>
   </div>
 </div>
 
 <!-- ══ COUNTRIES ══ -->
 <section class="section" id="countries">
   <div class="section-head">
-    <p class="kicker">Страны</p>
-    <h2>Выберите страну</h2>
-    <p class="section-sub">Нажмите на страну — увидите все доступные там услуги и клиники.</p>
+    <p class="kicker" data-i18n="countries.kicker">Страны</p>
+    <h2 data-i18n="countries.title">Выберите страну</h2>
+    <p class="section-sub" data-i18n="countries.sub">Нажмите на страну — увидите все доступные там услуги и клиники.</p>
   </div>
   <div class="countries-grid" id="countries-grid"></div>
 </section>
@@ -75,9 +78,9 @@
 <!-- ══ SERVICES ══ -->
 <section class="section" id="services">
   <div class="section-head">
-    <p class="kicker">Направления</p>
-    <h2>Медицинские услуги</h2>
-    <p class="section-sub">От онкологии до ЭКО — то же качество, что в Европе и США, но дешевле.</p>
+    <p class="kicker" data-i18n="services.kicker">Направления</p>
+    <h2 data-i18n="services.title">Медицинские услуги</h2>
+    <p class="section-sub" data-i18n="services.sub">От онкологии до ЭКО — то же качество, что в Европе и США, но дешевле.</p>
   </div>
   <div class="services-grid" id="services-grid"></div>
 </section>
@@ -85,7 +88,7 @@
 <!-- ══ COUNTRY DETAIL ══ -->
 <section class="section hidden" id="country-detail">
   <div class="section-head">
-    <p class="kicker">Страна</p>
+    <p class="kicker" data-i18n="cd.kicker">Страна</p>
     <h2 id="country-detail-title"></h2>
     <p class="section-sub" id="country-detail-sub"></p>
   </div>
@@ -95,9 +98,9 @@
 <!-- ══ CLINICS ══ -->
 <section class="section" id="clinics">
   <div class="section-head">
-    <p class="kicker">Каталог</p>
-    <h2>Клиники и врачи</h2>
-    <p class="section-sub">Каждая клиника проверена: аккредитация JCI/ISO, отзывы пациентов, цены «под ключ».</p>
+    <p class="kicker" data-i18n="clinics.kicker">Каталог</p>
+    <h2 data-i18n="clinics.title">Клиники и врачи</h2>
+    <p class="section-sub" data-i18n="clinics.sub">Каждая клиника проверена: аккредитация JCI/ISO, отзывы пациентов, цены «под ключ».</p>
   </div>
   <div class="filters" id="clinic-filters"></div>
   <div class="clinics-grid" id="clinics-grid"></div>
@@ -106,21 +109,21 @@
 <!-- ══ HOW ══ -->
 <section class="section" id="how">
   <div class="section-head">
-    <p class="kicker">Процесс</p>
-    <h2>Как это работает</h2>
+    <p class="kicker" data-i18n="how.kicker">Процесс</p>
+    <h2 data-i18n="how.title">Как это работает</h2>
   </div>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><h3>Спросите ИИ</h3><p>Опишите, что нужно вылечить — ассистент подберёт клиники и страны с ценами.</p></div>
-    <div class="step"><div class="step-num">2</div><h3>Сравните и выберите</h3><p>Цены «под ключ», фото клиник, врачи, отзывы — всё прозрачно.</p></div>
-    <div class="step"><div class="step-num">3</div><h3>Свяжитесь с нами</h3><p>Оставьте заявку — менеджер рассчитает стоимость и поможет с визой.</p></div>
-    <div class="step"><div class="step-num">4</div><h3>Лечитесь и отдыхаете</h3><p>Прилетаете, лечитесь, восстанавливаетесь — часто совмещая с отпуском.</p></div>
+    <div class="step"><div class="step-num">1</div><h3 data-i18n="how.s1t">Спросите ИИ</h3><p data-i18n="how.s1d">Опишите, что нужно вылечить — ассистент подберёт клиники и страны с ценами.</p></div>
+    <div class="step"><div class="step-num">2</div><h3 data-i18n="how.s2t">Сравните и выберите</h3><p data-i18n="how.s2d">Цены «под ключ», фото клиник, врачи, отзывы — всё прозрачно.</p></div>
+    <div class="step"><div class="step-num">3</div><h3 data-i18n="how.s3t">Свяжитесь с нами</h3><p data-i18n="how.s3d">Оставьте заявку — менеджер рассчитает стоимость и поможет с визой.</p></div>
+    <div class="step"><div class="step-num">4</div><h3 data-i18n="how.s4t">Лечитесь и отдыхаете</h3><p data-i18n="how.s4d">Прилетаете, лечитесь, восстанавливаетесь — часто совмещая с отпуском.</p></div>
   </div>
 </section>
 
 <footer class="footer">
   <div class="logo">WorldMed</div>
-  <p>Медицинский туризм: Египет · Турция · Казахстан · Вьетнам · Индия</p>
-  <p class="footer-small">Демо-проект. Цены и клиники приведены в ознакомительных целях.</p>
+  <p data-i18n="footer.line">Медицинский туризм: Египет · Турция · Казахстан · Вьетнам · Индия</p>
+  <p class="footer-small" data-i18n="footer.small">Демо-проект. Цены и клиники приведены в ознакомительных целях.</p>
 </footer>
 
 <!-- ══ CLINIC MODAL ══ -->
@@ -135,19 +138,20 @@
 <button class="chat-fab" id="chat-fab" title="ИИ-ассистент">✦<span class="fab-dot"></span></button>
 <div class="chat-panel" id="chat-panel">
   <div class="chat-head">
-    <div><b>MedAI</b><span>помощник по медтуризму</span></div>
+    <div><b>MedAI</b><span data-i18n="chat.sub">помощник по медтуризму</span></div>
     <button id="chat-close">✕</button>
   </div>
   <div class="chat-messages" id="chat-messages" data-lenis-prevent></div>
   <div class="chat-quick" id="chat-quick"></div>
   <form class="chat-input" id="chat-form">
-    <input type="text" id="chat-input" placeholder="Например: лечение зубов в Турции" autocomplete="off">
+    <input type="text" id="chat-input" data-i18n-ph="chat.placeholder" placeholder="Например: лечение зубов в Турции" autocomplete="off">
     <button type="submit">➤</button>
   </form>
 </div>
 
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="data.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

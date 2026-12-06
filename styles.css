@@ -29,37 +29,6 @@ html[data-theme="graphite"] {
   --nav-bg: rgba(0,0,0,.72);
   --track: rgba(255,255,255,.08);
 }
-html[data-theme="clinical"] {
-  --bg: #f4f9f8;
-  --bg2: #eaf4f2;
-  --card: #ffffff;
-  --text: #10201d;
-  --muted: #5b726d;
-  --accent: #0f7b6c;
-  --accent2: #0f7b6c;
-  --accent3: #0f7b6c;
-  --border: rgba(15,80,70,.12);
-  --shadow: 0 4px 24px rgba(15,80,70,.07), 0 1px 4px rgba(15,80,70,.04);
-  --shadow-hover: 0 12px 40px rgba(15,80,70,.12);
-  --nav-bg: rgba(244,249,248,.75);
-  --track: rgba(15,80,70,.06);
-}
-html[data-theme="aurora"] {
-  --bg: #f5f4fa;
-  --bg2: #eceaf6;
-  --card: #ffffff;
-  --text: #1b1830;
-  --muted: #6a6585;
-  --accent: #6e56cf;
-  --accent2: #6e56cf;
-  --accent3: #30b0c7;
-  --border: rgba(80,60,140,.1);
-  --shadow: 0 4px 24px rgba(80,60,140,.07), 0 1px 4px rgba(80,60,140,.04);
-  --shadow-hover: 0 12px 40px rgba(80,60,140,.13);
-  --nav-bg: rgba(245,244,250,.75);
-  --track: rgba(80,60,140,.06);
-}
-
 /* ═══════ BASE ═══════ */
 * { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:auto; }
@@ -110,9 +79,15 @@ button { font-family:inherit; }
 }
 .theme-switch button[data-theme-btn="porcelain"] { background:#fbfbfd; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12); }
 .theme-switch button[data-theme-btn="graphite"]  { background:#1d1d1f; box-shadow:inset 0 0 0 1px rgba(255,255,255,.25); }
-.theme-switch button[data-theme-btn="clinical"]   { background:#f4f9f8; box-shadow:inset 0 0 0 1px rgba(15,80,70,.2); }
-.theme-switch button[data-theme-btn="aurora"]     { background:#eceaf6; box-shadow:inset 0 0 0 1px rgba(110,86,207,.25); }
 .theme-switch button.active { transform:scale(1.18); box-shadow:0 0 0 2px var(--accent), 0 2px 8px rgba(0,0,0,.15) !important; }
+
+.lang-switch { display:flex; background:var(--track); border-radius:10px; padding:2px; gap:2px; }
+.lang-switch button {
+  padding:6px 11px; border:none; border-radius:8px; cursor:pointer; font-family:inherit;
+  font-size:.74rem; font-weight:700; letter-spacing:.04em; color:var(--muted);
+  background:transparent; transition:all .25s;
+}
+.lang-switch button.active { background:var(--card); color:var(--text); box-shadow:0 1px 4px rgba(0,0,0,.12); }
 
 .btn {
   display:inline-block; padding:13px 28px; border-radius:980px; font-weight:600; font-size:.92rem;
@@ -202,6 +177,8 @@ button { font-family:inherit; }
 
 /* ═══════ CLINICS ═══════ */
 .filters { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:38px; }
+.filter-label { width:100%; text-align:center; color:var(--muted); font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; margin:10px 0 2px; }
+.clinics-empty { grid-column:1/-1; text-align:center; color:var(--muted); padding:40px; }
 .filter-btn {
   padding:9px 18px; border-radius:99px; border:1px solid var(--border); background:var(--card);
   color:var(--muted); font-weight:600; font-size:.82rem; cursor:pointer; transition:all .25s; font-family:inherit;
