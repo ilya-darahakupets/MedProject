@@ -1,4 +1,5 @@
 /* ═══════════ I18N: RU / EN / TR ═══════════ */
+window.WM_I18N = (() => {
 let LANG = localStorage.getItem('wm-lang') || 'ru';
 const LANGS = ['ru','en','tr'];
 
@@ -208,3 +209,12 @@ const COUNTRY_WORDS = {
   'вьетнам':'vietnam','viet':'vietnam','вьетнам':'vietnam','ханой':'vietnam','хошимин':'vietnam',
   'индия':'india','india':'india','дели':'india','мумбаи':'india','бангалор':'india','hindistan':'india','delhi':'india',
 };
+
+return {
+  t, tFill, LANGS,
+  getLang: () => LANG,
+  setLangStore: l => { LANG = l; },
+  svcL, ctrL, cityL, clinicText,
+  SYNONYMS, COUNTRY_WORDS,
+};
+})();

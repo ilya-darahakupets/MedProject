@@ -1,4 +1,8 @@
 /* ═══════════ HELPERS ═══════════ */
+(() => {
+const WI = window.WM_I18N || {};
+const { t, tFill, svcL, ctrL, cityL, clinicText, SYNONYMS, COUNTRY_WORDS } = WI;
+let LANG = WI.getLang ? WI.getLang() : 'ru';
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -16,7 +20,7 @@ const clinicsBy = (serviceId, countryId) => CLINICS.filter(c =>
 
 /* ═══════════ SMOOTH SCROLL (Lenis) ═══════════ */
 let lenis = null;
-if (window.Lenis) {
+if (window.Lenis && window.ResizeObserver) {
   lenis = new Lenis({ duration: 1.15, smoothWheel: true });
   const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
@@ -30,14 +34,19 @@ if (window.Lenis) {
 }
 
 /* ═══════════ REVEAL ON SCROLL ═══════════ */
-const io = new IntersectionObserver(es => es.forEach(e => {
+const hasIO = 'IntersectionObserver' in window;
+const io = hasIO ? new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-}), { threshold: .12 });
+}), { threshold: .12 }) : null;
 const observeReveals = () => $$('.reveal:not(.visible), .clinic-card, .service-card, .country-card, .step')
-  .forEach(el => { if (!el.classList.contains('reveal') && !el.classList.contains('visible')) el.classList.add('reveal'); io.observe(el); });
+  .forEach(el => {
+    if (!io) { el.classList.add('visible'); return; }
+    if (!el.classList.contains('reveal')) el.classList.add('reveal');
+    io.observe(el);
+  });
 
 /* ═══════════ COUNTERS ═══════════ */
-const cio = new IntersectionObserver(es => es.forEach(e => {
+const cio = hasIO ? new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const el = e.target, target = +el.dataset.count, t0 = performance.now();
   const tick = t => {
@@ -46,8 +55,11 @@ const cio = new IntersectionObserver(es => es.forEach(e => {
     if (p < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick); cio.unobserve(el);
-}), { threshold: .6 });
-$$('[data-count]').forEach(el => cio.observe(el));
+}), { threshold: .6 }) : null;
+$$('[data-count]').forEach(el => {
+  if (!cio) { el.textContent = el.dataset.count; return; }
+  cio.observe(el);
+});
 
 /* ═══════════ NAV SCROLLED ═══════════ */
 addEventListener('scroll', () => {
@@ -67,13 +79,14 @@ function applyStaticI18n() {
   $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
 }
 function setLang(l) {
-  if (!LANGS.includes(l)) return;
+  if (!WI.LANGS?.includes(l)) return;
   LANG = l;
+  WI.setLangStore?.(l);
   localStorage.setItem('wm-lang', l);
-  $$('.lang-switch button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
   applyStaticI18n();
+  $('#lang-select').value = l;
   renderCountries(); renderServices(); renderFilters(); renderClinics();
-  $('#chat-quick').innerHTML = QUICK.map(q => `<button type="button">${q}</button>`).join('');
+  $('#chat-quick').innerHTML = QUICK[LANG].map(q => `<button type="button">${q}</button>`).join('');
   $$('#chat-quick button').forEach(b => b.addEventListener('click', () => sendChat(b.textContent)));
   if (chat.initialized) {
     $('#chat-messages').innerHTML = '';
@@ -81,7 +94,8 @@ function setLang(l) {
   }
   closeModal();
 }
-$$('.lang-switch [data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+$('#lang-select').value = LANG;
+$('#lang-select').addEventListener('change', e => setLang(e.target.value));
 
 /* ═══════════ RENDER: COUNTRIES ═══════════ */
 function renderCountries() {
@@ -369,3 +383,4 @@ renderServices();
 renderFilters();
 renderClinics();
 observeReveals();
+})();
