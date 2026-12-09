@@ -1,6 +1,7 @@
 /* ═══════════ I18N: RU / EN / TR ═══════════ */
 window.WM_I18N = (() => {
-let LANG = localStorage.getItem('wm-lang') || 'ru';
+const pathLang = (location.pathname.match(/^\/(en|tr)(\/|$)/) || [])[1];
+let LANG = pathLang || localStorage.getItem('wm-lang') || 'ru';
 const LANGS = ['ru','en','tr'];
 
 const T = {

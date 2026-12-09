@@ -2,6 +2,11 @@
 <html lang="ru" data-theme="porcelain">
 <head>
 <meta charset="UTF-8">
+<link rel="canonical" href="https://worldmedo.com/">
+<link rel="alternate" hreflang="ru" href="https://worldmedo.com/">
+<link rel="alternate" hreflang="en" href="https://worldmedo.com/en/">
+<link rel="alternate" hreflang="tr" href="https://worldmedo.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://worldmedo.com/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WorldMedo — медицинский туризм</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230071e3'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>W</text></svg>">
@@ -11,12 +16,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="WorldMedo — медицинский туризм">
 <meta property="og:description" content="Аккредитованные клиники Египта, Турции, Казахстана, Вьетнама и Индии. ИИ-ассистент подберёт клинику под вашу задачу.">
-<meta property="og:image" content="/assets/img/oncocairo.jpg">
+<meta property="og:image" content="https://worldmedo.com/assets/img/oncocairo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=3">
 </head>
 <body>
 
@@ -137,6 +142,7 @@
     <p class="section-sub" data-i18n="map.sub">Все 19 клиник по 5 странам — нажмите на метку для деталей.</p>
   </div>
   <div id="map" data-lenis-prevent></div>
+  <p class="map-credit">© OpenStreetMap contributors</p>
 </section>
 
 <!-- ══ CLINICS ══ -->
@@ -195,8 +201,8 @@
   <div class="footer-legal">
     <span data-i18n="footer.legal">© 2026 WorldMedo. Все права защищены.</span>
     <span class="footer-links">
-      <a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a>
-      <a href="terms.html" data-i18n="footer.terms">Условия использования</a>
+      <a href="/privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a>
+      <a href="/terms.html" data-i18n="footer.terms">Условия использования</a>
     </span>
   </div>
 </footer>
@@ -237,13 +243,13 @@
     <input type="text" id="chat-input" data-i18n-ph="chat.placeholder" placeholder="Например: лечение зубов в Турции" autocomplete="off">
     <button type="submit">➤</button>
   </form>
-  <div class="chat-consent"><span data-i18n="chat.consent">Отправляя сообщение, вы соглашаетесь с</span> <a href="privacy.html" target="_blank" data-i18n="chat.consentLink">Политикой конфиденциальности</a></div>
+  <div class="chat-consent"><span data-i18n="chat.consent">Отправляя сообщение, вы соглашаетесь с</span> <a href="/privacy.html" target="_blank" data-i18n="chat.consentLink">Политикой конфиденциальности</a></div>
 </div>
 
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=3"></script>
-<script src="i18n.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="/data.js?v=3"></script>
+<script src="/i18n.js?v=3"></script>
+<script src="/app.js?v=3"></script>
 </body>
 </html>

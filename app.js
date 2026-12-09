@@ -91,6 +91,11 @@ function setLang(l) {
   LANG = l;
   WI.setLangStore?.(l);
   localStorage.setItem('wm-lang', l);
+  const target = l === 'ru' ? '/' : '/' + l + '/';
+  if (location.pathname !== target && !location.pathname.startsWith(target)) {
+    location.href = target;
+    return;
+  }
   applyStaticI18n();
   $('#lang-select').value = l;
   renderCountries(); renderServices(); renderFeatured(); renderComparison(); renderFilters(); renderClinics();
@@ -336,7 +341,7 @@ $('#compare-modal').addEventListener('click', e => { if (e.target.id === 'compar
 let mapInstance = null;
 function initMap() {
   if (!window.L || !window.L.map) return;
-  mapInstance = L.map('map', { scrollWheelZoom: false }).setView([30, 45], 2);
+  mapInstance = L.map('map', { scrollWheelZoom: false, attributionControl: false }).setView([30, 45], 2);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap', maxZoom: 10
   }).addTo(mapInstance);

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="porcelain">
+<head>
+<meta charset="UTF-8">
+<link rel="canonical" href="https://worldmedo.com/en/">
+<link rel="alternate" hreflang="ru" href="https://worldmedo.com/">
+<link rel="alternate" hreflang="en" href="https://worldmedo.com/en/">
+<link rel="alternate" hreflang="tr" href="https://worldmedo.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://worldmedo.com/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorldMedo — медицинский туризм</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230071e3'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>W</text></svg>">
+<meta name="description" content="Клиники Египта, Турции, Казахстана, Вьетнама и Индии. Лечение дешевле — качество не ниже.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#fbfbfd">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WorldMedo — медицинский туризм">
+<meta property="og:description" content="Аккредитованные клиники Египта, Турции, Казахстана, Вьетнама и Индии. ИИ-ассистент подберёт клинику под вашу задачу.">
+<meta property="og:image" content="https://worldmedo.com/assets/img/oncocairo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/styles.css?v=3">
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<header class="nav" id="nav">
+  <a class="logo" href="#top">WorldMedo</a>
+  <nav class="nav-links">
+    <a href="#countries" data-i18n="nav.countries">Страны</a>
+    <a href="#services" data-i18n="nav.services">Услуги</a>
+    <a href="#compare" data-i18n="nav.compare">Цены</a>
+    <a href="#contacts" data-i18n="nav.contacts">Контакты</a>
+    <a href="#clinics" data-i18n="nav.clinics">Клиники</a>
+    <a href="#how" data-i18n="nav.how">Как это работает</a>
+  </nav>
+  <div class="nav-right">
+    <div class="theme-switch" title="Оформление">
+      <button data-theme-btn="porcelain" class="active" title="Porcelain"></button>
+      <button data-theme-btn="graphite" title="Graphite"></button>
+    </div>
+    <select class="lang-select" id="lang-select" aria-label="Language">
+      <option value="ru">Русский</option>
+      <option value="en">English</option>
+      <option value="tr">Türkçe</option>
+    </select>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="top">
+  <div class="hero-orb orb-a"></div>
+  <div class="hero-orb orb-b"></div>
+  <div class="hero-inner">
+    <p class="hero-kicker reveal" data-i18n="hero.kicker">Медицина без границ</p>
+    <h1 class="hero-title">
+      <span class="line reveal" data-i18n="hero.t1">Лечитесь в 5 странах</span>
+      <span class="line reveal" data-i18n="hero.t2">за полцены</span>
+    </h1>
+    <p class="hero-sub reveal" data-i18n="hero.sub">Аккредитированные клиники Египта, Турции, Казахстана, Вьетнама и Индии. Спросите ИИ-ассистента — он подберёт клинику под вашу задачу.</p>
+    <div class="hero-cta reveal">
+      <button class="btn btn-primary" id="hero-chat-btn" data-i18n="hero.cta1">Спросить ИИ</button>
+      <a href="#countries" class="btn btn-ghost" data-i18n="hero.cta2">Смотреть страны</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div><b data-count="40">0</b><span data-i18n="stats.clinics">клиник</span></div>
+      <div><b data-count="5">0</b><span data-i18n="stats.countries">стран</span></div>
+      <div><b data-count="70">0</b><span data-i18n="stats.save">экономии</span></div>
+      <div><b data-count="98">0</b><span data-i18n="stats.happy">довольных</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint" data-i18n="hero.scroll">Листайте</div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span data-i18n="marquee">Онкология · Трансплантация волос · Стоматология · Офтальмология · Ортопедия · ЭКО · Пластическая хирургия · Кардиология ·&nbsp;</span>
+    <span data-i18n="marquee">Онкология · Трансплантация волос · Стоматология · Офтальмология · Ортопедия · ЭКО · Пластическая хирургия · Кардиология ·&nbsp;</span>
+  </div>
+</div>
+
+<!-- ══ FEATURED ══ -->
+<section class="section" id="featured">
+  <div class="section-head">
+    <p class="kicker" data-i18n="featured.kicker">Выбор редакции</p>
+    <h2 data-i18n="featured.title">Рекомендуемые клиники</h2>
+    <p class="section-sub" data-i18n="featured.sub">Две клиники, которые выбирают чаще всего — по соотношению цены, качества и отзывов.</p>
+  </div>
+  <div class="featured-grid" id="featured-grid"></div>
+</section>
+
+<!-- ══ COUNTRIES ══ -->
+<section class="section" id="countries">
+  <div class="section-head">
+    <p class="kicker" data-i18n="countries.kicker">Страны</p>
+    <h2 data-i18n="countries.title">Выберите страну</h2>
+    <p class="section-sub" data-i18n="countries.sub">Нажмите на страну — увидите все доступные там услуги и клиники.</p>
+  </div>
+  <div class="countries-grid" id="countries-grid"></div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section class="section" id="services">
+  <div class="section-head">
+    <p class="kicker" data-i18n="services.kicker">Направления</p>
+    <h2 data-i18n="services.title">Медицинские услуги</h2>
+    <p class="section-sub" data-i18n="services.sub">От онкологии до ЭКО — то же качество, что в Европе и США, но дешевле.</p>
+  </div>
+  <div class="services-grid" id="services-grid"></div>
+</section>
+
+<!-- ══ COUNTRY DETAIL ══ -->
+<section class="section hidden" id="country-detail">
+  <div class="section-head">
+    <p class="kicker" data-i18n="cd.kicker">Страна</p>
+    <h2 id="country-detail-title"></h2>
+    <p class="section-sub" id="country-detail-sub"></p>
+  </div>
+  <div id="country-detail-body"></div>
+</section>
+
+<!-- ══ COMPARE ══ -->
+<section class="section" id="compare">
+  <div class="section-head">
+    <p class="kicker" data-i18n="compare.kicker">Цены</p>
+    <h2 data-i18n="compare.title">Сравнение услуг по странам</h2>
+    <p class="section-sub" data-i18n="compare.sub">Минимальные цены «под ключ» в каждой стране — выберите направление и посмотрите, где выгоднее.</p>
+  </div>
+  <div class="compare-wrap">
+    <table class="compare-table" id="compare-table"></table>
+  </div>
+</section>
+
+<!-- ══ MAP ══ -->
+<section class="section" id="map-section">
+  <div class="section-head">
+    <p class="kicker" data-i18n="map.kicker">География</p>
+    <h2 data-i18n="map.title">Клиники на карте</h2>
+    <p class="section-sub" data-i18n="map.sub">Все 19 клиник по 5 странам — нажмите на метку для деталей.</p>
+  </div>
+  <div id="map" data-lenis-prevent></div>
+  <p class="map-credit">© OpenStreetMap contributors</p>
+</section>
+
+<!-- ══ CLINICS ══ -->
+<section class="section" id="clinics">
+  <div class="section-head">
+    <p class="kicker" data-i18n="clinics.kicker">Каталог</p>
+    <h2 data-i18n="clinics.title">Клиники</h2>
+    <p class="section-sub" data-i18n="clinics.sub">Каждая клиника проверена: аккредитация JCI/ISO, отзывы пациентов, цены «под ключ».</p>
+  </div>
+  <div class="filters" id="clinic-filters"></div>
+  <div class="clinics-grid" id="clinics-grid"></div>
+</section>
+
+<!-- ══ HOW ══ -->
+<section class="section" id="how">
+  <div class="section-head">
+    <p class="kicker" data-i18n="how.kicker">Процесс</p>
+    <h2 data-i18n="how.title">Как это работает</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><h3 data-i18n="how.s1t">Спросите ИИ</h3><p data-i18n="how.s1d">Опишите, что нужно вылечить — ассистент подберёт клиники и страны с ценами.</p></div>
+    <div class="step"><div class="step-num">2</div><h3 data-i18n="how.s2t">Сравните и выберите</h3><p data-i18n="how.s2d">Цены «под ключ», фото клиник, цены, отзывы — всё прозрачно.</p></div>
+    <div class="step"><div class="step-num">3</div><h3 data-i18n="how.s3t">Свяжитесь с нами</h3><p data-i18n="how.s3d">Оставьте заявку — менеджер рассчитает стоимость и поможет с визой.</p></div>
+    <div class="step"><div class="step-num">4</div><h3 data-i18n="how.s4t">Лечитесь и отдыхаете</h3><p data-i18n="how.s4d">Прилетаете, лечитесь, восстанавливаетесь — часто совмещая с отпуском.</p></div>
+  </div>
+</section>
+
+<!-- ══ CONTACTS ══ -->
+<section class="section" id="contacts">
+  <div class="contacts-card">
+    <div>
+      <p class="kicker" data-i18n="contacts.kicker">Связь</p>
+      <h2 data-i18n="contacts.title">Мы на связи</h2>
+      <p class="section-sub" style="margin-left:0;margin-right:0" data-i18n="contacts.sub">Ответим в течение часа — подберём клинику и рассчитаем стоимость.</p>
+    </div>
+    <div class="contacts-list">
+      <a class="contact-item" href="mailto:hello@worldmedo.com">
+        <span class="contact-icon">✉️</span>
+        <div><b>hello@worldmedo.com</b><span>Email</span></div>
+      </a>
+      <a class="contact-item" href="https://t.me/worldmedo" target="_blank" rel="noopener">
+        <span class="contact-icon">✈️</span>
+        <div><b>@worldmedo</b><span>Telegram</span></div>
+      </a>
+      <button class="contact-item" id="contacts-chat-btn" type="button">
+        <span class="contact-icon">✦</span>
+        <div><b>MedAI</b><span data-i18n="chat.sub">помощник по медтуризму</span></div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="logo">WorldMedo</div>
+  <p data-i18n="footer.line">Медицинский туризм: Египет · Турция · Казахстан · Вьетнам · Индия</p>
+  <div class="footer-legal">
+    <span data-i18n="footer.legal">© 2026 WorldMedo. Все права защищены.</span>
+    <span class="footer-links">
+      <a href="/privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a>
+      <a href="/terms.html" data-i18n="footer.terms">Условия использования</a>
+    </span>
+  </div>
+</footer>
+
+<!-- ══ CLINIC MODAL ══ -->
+<div class="modal-overlay" id="clinic-modal">
+  <div class="modal" data-lenis-prevent>
+    <button class="modal-close" id="modal-close">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ══ COMPARE MODAL ══ -->
+<div class="modal-overlay" id="compare-modal">
+  <div class="modal" data-lenis-prevent>
+    <button class="modal-close" id="compare-close">✕</button>
+    <div class="modal-body" id="compare-body" style="padding-top:40px"></div>
+  </div>
+</div>
+
+<!-- ══ COMPARE BAR ══ -->
+<div class="compare-bar hidden" id="compare-bar">
+  <span id="compare-count"></span>
+  <button class="btn btn-primary btn-small" id="compare-open"></button>
+  <button class="compare-clear" id="compare-clear"></button>
+</div>
+
+<!-- ══ AI CHAT ══ -->
+<button class="chat-fab" id="chat-fab" title="ИИ-ассистент">✦<span class="fab-dot"></span></button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-head">
+    <div><b>MedAI</b><span data-i18n="chat.sub">помощник по медтуризму</span></div>
+    <button id="chat-close">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages" data-lenis-prevent></div>
+  <div class="chat-quick" id="chat-quick"></div>
+  <form class="chat-input" id="chat-form">
+    <input type="text" id="chat-input" data-i18n-ph="chat.placeholder" placeholder="Например: лечение зубов в Турции" autocomplete="off">
+    <button type="submit">➤</button>
+  </form>
+  <div class="chat-consent"><span data-i18n="chat.consent">Отправляя сообщение, вы соглашаетесь с</span> <a href="/privacy.html" target="_blank" data-i18n="chat.consentLink">Политикой конфиденциальности</a></div>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/data.js?v=3"></script>
+<script src="/i18n.js?v=3"></script>
+<script src="/app.js?v=3"></script>
+</body>
+</html>
