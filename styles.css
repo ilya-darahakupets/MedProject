@@ -108,6 +108,9 @@ button { font-family:inherit; }
   content:''; position:absolute; inset:0;
   background:radial-gradient(ellipse 80% 60% at 50% -10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
 }
+.hero-orb { position:absolute; border-radius:50%; filter:blur(90px); opacity:.5; pointer-events:none; will-change:transform; }
+.orb-a { width:480px; height:480px; background:color-mix(in srgb, var(--accent) 15%, transparent); top:6%; left:4%; }
+.orb-b { width:420px; height:420px; background:color-mix(in srgb, var(--accent2, var(--accent)) 12%, transparent); bottom:8%; right:6%; }
 .hero-inner { position:relative; z-index:2; text-align:center; padding:0 5vw; max-width:1000px; }
 .hero-kicker { color:var(--accent); font-weight:600; font-size:.82rem; letter-spacing:.28em; text-transform:uppercase; margin-bottom:22px; }
 .hero-title { font-size:clamp(2.5rem,6.8vw,5rem); font-weight:800; margin-bottom:28px; letter-spacing:-.04em; }
@@ -219,7 +222,10 @@ button { font-family:inherit; }
 .chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
 
 /* ═══════ CLINICS ═══════ */
-.filters { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:38px; }
+.filters { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:38px;
+  position:sticky; top:76px; z-index:60; background:var(--bg); padding:14px 0 10px;
+  border-radius:0 0 18px 18px; }
+@media (max-width:900px){ .filters{ top:64px; } }
 .filter-label { width:100%; text-align:center; color:var(--muted); font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; margin:10px 0 2px; }
 .clinics-empty { grid-column:1/-1; text-align:center; color:var(--muted); padding:40px; }
 .filter-btn {
@@ -233,6 +239,8 @@ button { font-family:inherit; }
   box-shadow:var(--shadow); transition:transform .4s cubic-bezier(.25,.8,.25,1), box-shadow .4s; cursor:pointer;
 }
 .clinic-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); }
+@keyframes cardIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+.clinic-card, .featured-card { animation:cardIn .5s cubic-bezier(.25,.8,.25,1) both; }
 .clinic-img { height:170px; position:relative; overflow:hidden; }
 .clinic-img img { width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.25,.8,.25,1); }
 .clinic-card:hover .clinic-img img { transform:scale(1.06); }

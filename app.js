@@ -61,9 +61,17 @@ $$('[data-count]').forEach(el => {
   cio.observe(el);
 });
 
-/* ═══════════ NAV SCROLLED ═══════════ */
+/* ═══════════ NAV SCROLLED + PARALLAX ═══════════ */
+const heroOrbs = $$('.hero-orb');
+const heroEl = $('.hero');
 addEventListener('scroll', () => {
   $('#nav')?.classList.toggle('scrolled', scrollY > 24);
+  if (heroOrbs.length && heroEl) {
+    const visible = heroEl.getBoundingClientRect().bottom > 0;
+    const y = visible ? scrollY : 0;
+    heroOrbs[0].style.transform = `translate3d(0,${y * 0.22}px,0)`;
+    heroOrbs[1].style.transform = `translate3d(0,${-y * 0.16}px,0)`;
+  }
 }, { passive: true });
 
 /* ═══════════ THEME SWITCH ═══════════ */
@@ -153,6 +161,7 @@ function renderFeatured() {
   }).join('');
   $$('.featured-card').forEach(card =>
     card.addEventListener('click', () => openClinic(+card.dataset.id)));
+  staggerAnim('#featured-grid');
 }
 
 /* ═══════════ PRICE COMPARISON ═══════════ */
@@ -205,6 +214,7 @@ function renderCountryClinics(countryId, serviceId) {
   const list = clinicsBy(serviceId, countryId);
   $('#country-clinics').innerHTML = list.map(clinicCard).join('');
   bindClinicCards('#country-clinics');
+  staggerAnim('#country-clinics');
 }
 
 /* ═══════════ CLINICS CATALOG ═══════════ */
@@ -242,12 +252,16 @@ function renderFilters() {
     renderFilters(); renderClinics();
   }));
 }
+const staggerAnim = sel =>
+  $$(sel + ' .clinic-card, ' + sel + ' .featured-card')
+    .forEach((el, i) => { el.style.animationDelay = (i * 45) + 'ms'; });
 function renderClinics() {
   const list = clinicsBy(activeService, activeCountry);
   $('#clinics-grid').innerHTML = list.length
     ? list.map(clinicCard).join('')
     : `<p class="clinics-empty">${t('clinics.empty')}</p>`;
   bindClinicCards('#clinics-grid');
+  staggerAnim('#clinics-grid');
 }
 function bindClinicCards(sel) {
   $$(sel + ' .clinic-card').forEach(card =>
@@ -266,9 +280,6 @@ function toggleCmp(id) {
     cmpSet.add(id);
   }
   updateCompareBar();
-  ['#clinics-grid', '#country-clinics'].forEach(sel => {
-    if ($(sel)) bindClinicCards(sel);
-  });
   $$('.clinic-card .cmp-btn').forEach(b => {
     const on = cmpSet.has(+b.dataset.cmp);
     b.classList.toggle('active', on);
