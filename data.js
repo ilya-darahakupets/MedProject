@@ -19,7 +19,7 @@ const SERVICES = [
   { id:'orthopedics',  icon:'🦴',  name:'Ортопедия',            desc:'Эндопротезирование суставов, позвоночник, спортивные травмы.', save:'экономия до 70%' },
 ];
 
-const img = (seed, w=800) => `https://picsum.photos/seed/${seed}/${w}/500`;
+const img = seed => `/assets/img/${seed}.jpg`;
 
 const CLINICS = [
   // ─── Египет ───
