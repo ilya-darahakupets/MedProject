@@ -85,7 +85,7 @@ function setLang(l) {
   localStorage.setItem('wm-lang', l);
   applyStaticI18n();
   $('#lang-select').value = l;
-  renderCountries(); renderServices(); renderFilters(); renderClinics();
+  renderCountries(); renderServices(); renderFeatured(); renderComparison(); renderFilters(); renderClinics();
   $('#chat-quick').innerHTML = QUICK[LANG].map(q => `<button type="button">${q}</button>`).join('');
   $$('#chat-quick button').forEach(b => b.addEventListener('click', () => sendChat(b.textContent)));
   if (chat.initialized) {
@@ -128,6 +128,55 @@ function renderServices() {
     filterClinics(card.dataset.service);
     lenis?.scrollTo('#clinics');
   }));
+}
+
+/* ═══════════ FEATURED CLINICS ═══════════ */
+const FEATURED_IDS = [5, 16]; // Anatolia Hair (TR) + Apollo Cancer (IN)
+function renderFeatured() {
+  const list = FEATURED_IDS.map(id => CLINICS.find(c => c.id === id)).filter(Boolean);
+  $('#featured-grid').innerHTML = list.map(c => {
+    const s = svc(c.service);
+    const d = clinicText(c, 'details');
+    return `<div class="featured-card" data-id="${c.id}">
+      <div class="featured-img"><img src="${c.img}" alt="${c.name}" loading="lazy">
+        <span class="featured-badge">${t('featured.badge')}</span>
+        <span class="price-tag">${c.price}</span></div>
+      <div class="featured-body">
+        <div class="clinic-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)}</div>
+        <h3>${c.name}</h3>
+        <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span><span class="tag">★ ${c.rating}</span></div>
+        <p>${clinicText(c,'desc')}</p>
+        <ul class="featured-procs">${d.procedures.slice(0,4).map(p=>`<li>${p}</li>`).join('')}</ul>
+        <button class="btn btn-primary featured-btn">${t('clinics.more')}</button>
+      </div></div>`;
+  }).join('');
+  $$('.featured-card').forEach(card =>
+    card.addEventListener('click', () => openClinic(+card.dataset.id)));
+}
+
+/* ═══════════ PRICE COMPARISON ═══════════ */
+const priceNum = c => {
+  const m = c.price.match(/(\d[\d\s ]*)/);
+  return m ? parseInt(m[1].replace(/\s/g,''), 10) : null;
+};
+function renderComparison() {
+  const minFor = (sid, cid) => {
+    const vals = clinicsBy(sid, cid).map(priceNum).filter(Boolean);
+    return vals.length ? Math.min(...vals) : null;
+  };
+  const fmt = n => n == null ? '—' : '$' + n.toLocaleString('en-US').replace(/,/g,' ');
+  let html = '<thead><tr><th></th>' +
+    COUNTRIES.map(c => `<th><span class="cth-flag">${c.flag}</span>${ctrName(c)}</th>`).join('') +
+    '</tr></thead><tbody>';
+  SERVICES.forEach(s => {
+    html += `<tr><td class="row-head"><span class="row-icon">${s.icon}</span>${svcName(s)}</td>` +
+      COUNTRIES.map(c => {
+        const v = minFor(s.id, c.id);
+        return `<td class="${v != null ? 'has' : ''}">${v != null ? t('clinics.from') + ' ' + fmt(v) : '—'}</td>`;
+      }).join('') + '</tr>';
+  });
+  html += '</tbody>';
+  $('#compare-table').innerHTML = html;
 }
 
 /* ═══════════ COUNTRY DETAIL ═══════════ */
@@ -220,6 +269,7 @@ function openClinic(id) {
         <ul>${d.procedures.map(p => `<li>${p}</li>`).join('')}</ul></div>
       <div class="modal-section"><h4>${t('modal.included')}</h4><p>${d.info}</p></div>
       <div class="modal-cta">
+        <a class="btn btn-ghost" href="${c.site}" target="_blank" rel="noopener">🌐 ${t('modal.site')}</a>
         <button class="btn btn-primary" id="modal-contact">${t('modal.contact')}</button>
         <button class="btn btn-ghost" id="modal-ask-ai">${t('modal.ask')}</button>
       </div>
@@ -377,6 +427,8 @@ applyStaticI18n();
 renderQuick();
 renderCountries();
 renderServices();
+renderFeatured();
+renderComparison();
 renderFilters();
 renderClinics();
 observeReveals();

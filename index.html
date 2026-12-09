@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WorldMed — медицинский туризм</title>
+<title>WorldMedo — медицинский туризм</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230071e3'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>W</text></svg>">
 <meta name="description" content="Клиники Египта, Турции, Казахстана, Вьетнама и Индии. Лечение дешевле — качество не ниже.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,10 +14,11 @@
 
 <!-- ══ NAV ══ -->
 <header class="nav" id="nav">
-  <a class="logo" href="#top">WorldMed</a>
+  <a class="logo" href="#top">WorldMedo</a>
   <nav class="nav-links">
     <a href="#countries" data-i18n="nav.countries">Страны</a>
     <a href="#services" data-i18n="nav.services">Услуги</a>
+    <a href="#compare" data-i18n="nav.compare">Цены</a>
     <a href="#clinics" data-i18n="nav.clinics">Клиники</a>
     <a href="#how" data-i18n="nav.how">Как это работает</a>
   </nav>
@@ -65,6 +66,16 @@
   </div>
 </div>
 
+<!-- ══ FEATURED ══ -->
+<section class="section" id="featured">
+  <div class="section-head">
+    <p class="kicker" data-i18n="featured.kicker">Выбор редакции</p>
+    <h2 data-i18n="featured.title">Рекомендуемые клиники</h2>
+    <p class="section-sub" data-i18n="featured.sub">Две клиники, которые выбирают чаще всего — по соотношению цены, качества и отзывов.</p>
+  </div>
+  <div class="featured-grid" id="featured-grid"></div>
+</section>
+
 <!-- ══ COUNTRIES ══ -->
 <section class="section" id="countries">
   <div class="section-head">
@@ -95,6 +106,18 @@
   <div id="country-detail-body"></div>
 </section>
 
+<!-- ══ COMPARE ══ -->
+<section class="section" id="compare">
+  <div class="section-head">
+    <p class="kicker" data-i18n="compare.kicker">Цены</p>
+    <h2 data-i18n="compare.title">Сравнение услуг по странам</h2>
+    <p class="section-sub" data-i18n="compare.sub">Минимальные цены «под ключ» в каждой стране — выберите направление и посмотрите, где выгоднее.</p>
+  </div>
+  <div class="compare-wrap">
+    <table class="compare-table" id="compare-table"></table>
+  </div>
+</section>
+
 <!-- ══ CLINICS ══ -->
 <section class="section" id="clinics">
   <div class="section-head">
@@ -121,7 +144,7 @@
 </section>
 
 <footer class="footer">
-  <div class="logo">WorldMed</div>
+  <div class="logo">WorldMedo</div>
   <p data-i18n="footer.line">Медицинский туризм: Египет · Турция · Казахстан · Вьетнам · Индия</p>
   <p class="footer-small" data-i18n="footer.small">Демо-проект. Цены и клиники приведены в ознакомительных целях.</p>
 </footer>
