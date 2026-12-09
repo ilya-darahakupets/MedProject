@@ -44,6 +44,7 @@ ru: {
   'chat.tapHint':'Нажмите на клинику для подробностей 👆',
   'chat.foundLabel':'🏥 {s} — найдено {n}',
   'chat.bookPrefix':'Хочу записаться в ',
+  'chat.consent':'Отправляя сообщение, вы соглашаетесь с','chat.consentLink':'Политикой конфиденциальности',
 },
 en: {
   'nav.countries':'Countries','nav.services':'Services','nav.clinics':'Clinics','nav.how':'How it works','nav.compare':'Prices','nav.contacts':'Contacts',
@@ -85,6 +86,7 @@ en: {
   'chat.tapHint':'Click a clinic for details 👆',
   'chat.foundLabel':'🏥 {s} — found {n}',
   'chat.bookPrefix':'I want to book ',
+  'chat.consent':'By sending a message you agree to the','chat.consentLink':'Privacy Policy',
 },
 tr: {
   'nav.countries':'Ülkeler','nav.services':'Hizmetler','nav.clinics':'Klinikler','nav.how':'Nasıl çalışır','nav.compare':'Fiyatlar','nav.contacts':'İletişim',
@@ -126,6 +128,7 @@ tr: {
   'chat.tapHint':'Detaylar için kliniğe tıklayın 👆',
   'chat.foundLabel':'🏥 {s} — {n} bulundu',
   'chat.bookPrefix':'Şu kliniğe kaydolmak istiyorum: ',
+  'chat.consent':'Mesaj göndererek şu politikayı kabul etmiş olursunuz:','chat.consentLink':'Gizlilik Politikası',
 },
 };
 
