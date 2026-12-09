@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
@@ -126,6 +127,16 @@
   </div>
 </section>
 
+<!-- ══ MAP ══ -->
+<section class="section" id="map-section">
+  <div class="section-head">
+    <p class="kicker" data-i18n="map.kicker">География</p>
+    <h2 data-i18n="map.title">Клиники на карте</h2>
+    <p class="section-sub" data-i18n="map.sub">Все 19 клиник по 5 странам — нажмите на метку для деталей.</p>
+  </div>
+  <div id="map" data-lenis-prevent></div>
+</section>
+
 <!-- ══ CLINICS ══ -->
 <section class="section" id="clinics">
   <div class="section-head">
@@ -196,6 +207,21 @@
   </div>
 </div>
 
+<!-- ══ COMPARE MODAL ══ -->
+<div class="modal-overlay" id="compare-modal">
+  <div class="modal" data-lenis-prevent>
+    <button class="modal-close" id="compare-close">✕</button>
+    <div class="modal-body" id="compare-body" style="padding-top:40px"></div>
+  </div>
+</div>
+
+<!-- ══ COMPARE BAR ══ -->
+<div class="compare-bar hidden" id="compare-bar">
+  <span id="compare-count"></span>
+  <button class="btn btn-primary btn-small" id="compare-open"></button>
+  <button class="compare-clear" id="compare-clear"></button>
+</div>
+
 <!-- ══ AI CHAT ══ -->
 <button class="chat-fab" id="chat-fab" title="ИИ-ассистент">✦<span class="fab-dot"></span></button>
 <div class="chat-panel" id="chat-panel">
@@ -213,6 +239,7 @@
 </div>
 
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data.js?v=3"></script>
 <script src="i18n.js?v=3"></script>
 <script src="app.js?v=3"></script>

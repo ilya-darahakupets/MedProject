@@ -259,6 +259,48 @@ button { font-family:inherit; }
 .step h3 { font-size:.98rem; font-weight:700; margin-bottom:10px; }
 .step p { color:var(--muted); font-size:.86rem; line-height:1.6; }
 
+/* ═══════ MAP ═══════ */
+#map {
+  height:520px; border-radius:24px; overflow:hidden;
+  border:1px solid var(--border); box-shadow:var(--shadow);
+  background:var(--bg2);
+}
+.leaflet-container { font-family:'Inter',sans-serif; background:var(--bg2) !important; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background:var(--card); color:var(--text); }
+.leaflet-popup-content { font-family:'Inter',sans-serif; }
+.leaflet-control-attribution { font-size:.65rem !important; }
+
+/* ═══════ COMPARE FEATURE ═══════ */
+.cmp-btn {
+  position:absolute; top:12px; left:12px; z-index:2;
+  width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,.5);
+  background:rgba(0,0,0,.45); backdrop-filter:blur(6px); color:#fff;
+  font-size:.95rem; cursor:pointer; transition:all .25s; display:flex; align-items:center; justify-content:center;
+}
+.cmp-btn:hover { background:var(--accent); border-color:var(--accent); }
+.cmp-btn.active { background:var(--accent); border-color:var(--accent); transform:scale(1.1); }
+.compare-bar {
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%); z-index:160;
+  display:flex; align-items:center; gap:14px; padding:12px 20px;
+  background:var(--card); border:1px solid var(--border); border-radius:99px;
+  box-shadow:0 12px 40px rgba(0,0,0,.2); animation:msgIn .3s ease;
+}
+.compare-bar.hidden { display:none; }
+#compare-count { font-size:.85rem; font-weight:600; color:var(--muted); white-space:nowrap; }
+.compare-clear {
+  background:none; border:none; color:var(--muted); font-size:.8rem; font-weight:600;
+  cursor:pointer; font-family:inherit; padding:6px 10px; border-radius:99px;
+}
+.compare-clear:hover { color:var(--accent); background:var(--bg2); }
+.cmp-table { width:100%; border-collapse:collapse; min-width:640px; }
+.cmp-table th, .cmp-table td { padding:14px 12px; text-align:center; border-bottom:1px solid var(--border); font-size:.86rem; vertical-align:top; }
+.cmp-table thead th { background:var(--bg2); }
+.cmp-table tbody tr:last-child td { border-bottom:none; }
+.cmp-head { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.cmp-head img { width:56px; height:56px; border-radius:12px; object-fit:cover; }
+.cmp-head b { font-size:.85rem; }
+.cmp-head span { font-size:.74rem; color:var(--muted); font-weight:500; }
+
 /* ═══════ CONTACTS ═══════ */
 .contacts-card {
   display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;

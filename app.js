@@ -86,6 +86,7 @@ function setLang(l) {
   applyStaticI18n();
   $('#lang-select').value = l;
   renderCountries(); renderServices(); renderFeatured(); renderComparison(); renderFilters(); renderClinics();
+  updateCompareBar();
   $('#chat-quick').innerHTML = QUICK[LANG].map(q => `<button type="button">${q}</button>`).join('');
   $$('#chat-quick button').forEach(b => b.addEventListener('click', () => sendChat(b.textContent)));
   if (chat.initialized) {
@@ -208,11 +209,15 @@ function renderCountryClinics(countryId, serviceId) {
 
 /* ═══════════ CLINICS CATALOG ═══════════ */
 let activeService = null, activeCountry = null;
+const cmpSet = new Set();
+
 function clinicCard(c) {
   const s = svc(c.service);
   const d = clinicText(c, 'desc');
+  const inCmp = cmpSet.has(c.id);
   return `<div class="clinic-card" data-id="${c.id}">
     <div class="clinic-img"><img src="${c.img}" alt="${c.name}" loading="lazy">
+      <button class="cmp-btn ${inCmp?'active':''}" data-cmp="${c.id}" title="${inCmp?t('cmp.remove'):t('cmp.add')}">⇄</button>
       <span class="price-tag">${c.price}</span><span class="rating">★ ${c.rating}</span></div>
     <div class="clinic-body">
       <h3>${c.name}</h3>
@@ -247,7 +252,102 @@ function renderClinics() {
 function bindClinicCards(sel) {
   $$(sel + ' .clinic-card').forEach(card =>
     card.addEventListener('click', () => openClinic(+card.dataset.id)));
+  $$(sel + ' .cmp-btn').forEach(btn => btn.addEventListener('click', e => {
+    e.stopPropagation();
+    toggleCmp(+btn.dataset.cmp);
+  }));
 }
+
+/* ═══════════ CLINIC COMPARISON ═══════════ */
+function toggleCmp(id) {
+  if (cmpSet.has(id)) cmpSet.delete(id);
+  else {
+    if (cmpSet.size >= 3) return;
+    cmpSet.add(id);
+  }
+  updateCompareBar();
+  ['#clinics-grid', '#country-clinics'].forEach(sel => {
+    if ($(sel)) bindClinicCards(sel);
+  });
+  $$('.clinic-card .cmp-btn').forEach(b => {
+    const on = cmpSet.has(+b.dataset.cmp);
+    b.classList.toggle('active', on);
+    b.title = on ? t('cmp.remove') : t('cmp.add');
+  });
+}
+function updateCompareBar() {
+  const bar = $('#compare-bar');
+  bar.classList.toggle('hidden', cmpSet.size === 0);
+  $('#compare-count').textContent = tFill('cmp.bar', { n: cmpSet.size });
+  $('#compare-open').textContent = t('cmp.open');
+  $('#compare-clear').textContent = t('cmp.clear');
+}
+function openCompare() {
+  const list = [...cmpSet].map(id => CLINICS.find(c => c.id === id)).filter(Boolean);
+  if (!list.length) return;
+  const rows = [
+    [t('cmp.price'), c => c.price],
+    [t('cmp.rating'), c => '★ ' + c.rating],
+    [t('cmp.country'), c => flag(c.country) + ' ' + ctryName(c.country)],
+    [t('cmp.city'), c => cityL(c.city)],
+    [t('cmp.service'), c => { const s = svc(c.service); return s.icon + ' ' + svcName(s); }],
+    [t('cmp.procedures'), c => clinicText(c,'details').procedures.slice(0,3).join(' · ')],
+    [t('cmp.site'), c => `<a href="${c.site}" target="_blank" rel="noopener" style="color:var(--accent)">↗</a>`],
+  ];
+  $('#compare-body').innerHTML = `
+    <h2 style="font-size:1.4rem;margin-bottom:20px">${t('cmp.title')}</h2>
+    <div class="compare-wrap"><table class="cmp-table">
+      <thead><tr><th></th>${list.map(c =>
+        `<th><div class="cmp-head"><img src="${c.img}" alt=""><b>${c.name}</b><span>${flag(c.country)} ${cityL(c.city)}</span></div></th>`).join('')}
+      </tr></thead>
+      <tbody>${rows.map(([label, fn]) =>
+        `<tr><td class="row-head">${label}</td>${list.map(c => `<td>${fn(c)}</td>`).join('')}</tr>`).join('')}
+        <tr><td class="row-head">${t('cmp.details')}</td>${list.map(c =>
+          `<td><button class="btn btn-ghost btn-small cmp-detail" data-id="${c.id}">${t('cmp.details')}</button></td>`).join('')}</tr>
+      </tbody></table></div>`;
+  $$('.cmp-detail').forEach(b => b.addEventListener('click', () => {
+    closeCompare(); openClinic(+b.dataset.id);
+  }));
+  $('#compare-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCompare() {
+  $('#compare-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('#compare-open').addEventListener('click', openCompare);
+$('#compare-clear').addEventListener('click', () => { cmpSet.clear(); updateCompareBar();
+  $$('.clinic-card .cmp-btn').forEach(b => b.classList.remove('active')); });
+$('#compare-close').addEventListener('click', closeCompare);
+$('#compare-modal').addEventListener('click', e => { if (e.target.id === 'compare-modal') closeCompare(); });
+
+/* ═══════════ MAP ═══════════ */
+let mapInstance = null;
+function initMap() {
+  if (!window.L || !window.L.map) return;
+  mapInstance = L.map('map', { scrollWheelZoom: false }).setView([30, 45], 2);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap', maxZoom: 10
+  }).addTo(mapInstance);
+  CLINICS.forEach(c => {
+    if (!c.geo) return;
+    const s = svc(c.service);
+    const marker = L.marker(c.geo).addTo(mapInstance).bindPopup(`
+      <div style="font-family:Inter,sans-serif;min-width:180px">
+        <b>${c.name}</b><br>
+        <span style="color:#666;font-size:.85rem">${flag(c.country)} ${cityL(c.city)} · ${c.price} · ★ ${c.rating}</span><br>
+        <span style="font-size:.82rem">${s.icon} ${svcName(s)}</span><br>
+        <a href="#" class="map-detail" data-id="${c.id}" style="color:#0071e3;font-weight:600">${t('cmp.details')} →</a>
+      </div>`);
+    marker.on('popupopen', () => {
+      const a = document.querySelector('#map .map-detail');
+      a?.addEventListener('click', e => { e.preventDefault(); openClinic(+a.dataset.id); });
+    });
+  });
+  mapInstance.on('click', () => mapInstance.scrollWheelZoom.enable());
+  mapInstance.on('mouseout', () => mapInstance.scrollWheelZoom.disable());
+}
+setTimeout(() => { initMap(); mapInstance?.invalidateSize(); }, 600);
 function filterClinics(serviceId) {
   activeService = serviceId; activeCountry = null;
   renderFilters(); renderClinics();
@@ -291,7 +391,7 @@ function closeModal() {
 }
 $('#modal-close').addEventListener('click', closeModal);
 $('#clinic-modal').addEventListener('click', e => { if (e.target.id === 'clinic-modal') closeModal(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeChat(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeChat(); closeCompare(); } });
 
 /* ═══════════ AI CHAT ═══════════ */
 const chat = { open:false, initialized:false };
