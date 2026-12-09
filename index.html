@@ -6,6 +6,13 @@
 <title>WorldMedo — медицинский туризм</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230071e3'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>W</text></svg>">
 <meta name="description" content="Клиники Египта, Турции, Казахстана, Вьетнама и Индии. Лечение дешевле — качество не ниже.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#fbfbfd">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WorldMedo — медицинский туризм">
+<meta property="og:description" content="Аккредитованные клиники Египта, Турции, Казахстана, Вьетнама и Индии. ИИ-ассистент подберёт клинику под вашу задачу.">
+<meta property="og:image" content="/assets/img/oncocairo.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=3">
@@ -19,6 +26,7 @@
     <a href="#countries" data-i18n="nav.countries">Страны</a>
     <a href="#services" data-i18n="nav.services">Услуги</a>
     <a href="#compare" data-i18n="nav.compare">Цены</a>
+    <a href="#contacts" data-i18n="nav.contacts">Контакты</a>
     <a href="#clinics" data-i18n="nav.clinics">Клиники</a>
     <a href="#how" data-i18n="nav.how">Как это работает</a>
   </nav>
@@ -143,10 +151,41 @@
   </div>
 </section>
 
+<!-- ══ CONTACTS ══ -->
+<section class="section" id="contacts">
+  <div class="contacts-card">
+    <div>
+      <p class="kicker" data-i18n="contacts.kicker">Связь</p>
+      <h2 data-i18n="contacts.title">Мы на связи</h2>
+      <p class="section-sub" style="margin-left:0;margin-right:0" data-i18n="contacts.sub">Ответим в течение часа — подберём клинику и рассчитаем стоимость.</p>
+    </div>
+    <div class="contacts-list">
+      <a class="contact-item" href="mailto:hello@worldmedo.com">
+        <span class="contact-icon">✉️</span>
+        <div><b>hello@worldmedo.com</b><span>Email</span></div>
+      </a>
+      <a class="contact-item" href="https://t.me/worldmedo" target="_blank" rel="noopener">
+        <span class="contact-icon">✈️</span>
+        <div><b>@worldmedo</b><span>Telegram</span></div>
+      </a>
+      <button class="contact-item" id="contacts-chat-btn" type="button">
+        <span class="contact-icon">✦</span>
+        <div><b>MedAI</b><span data-i18n="chat.sub">помощник по медтуризму</span></div>
+      </button>
+    </div>
+  </div>
+</section>
+
 <footer class="footer">
   <div class="logo">WorldMedo</div>
   <p data-i18n="footer.line">Медицинский туризм: Египет · Турция · Казахстан · Вьетнам · Индия</p>
-  <p class="footer-small" data-i18n="footer.small">Демо-проект. Цены и клиники приведены в ознакомительных целях.</p>
+  <div class="footer-legal">
+    <span data-i18n="footer.legal">© 2026 WorldMedo. Все права защищены.</span>
+    <span class="footer-links">
+      <a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a>
+      <a href="terms.html" data-i18n="footer.terms">Условия использования</a>
+    </span>
+  </div>
 </footer>
 
 <!-- ══ CLINIC MODAL ══ -->

@@ -5,7 +5,7 @@ const LANGS = ['ru','en','tr'];
 
 const T = {
 ru: {
-  'nav.countries':'Страны','nav.services':'Услуги','nav.clinics':'Клиники','nav.how':'Как это работает','nav.compare':'Цены',
+  'nav.countries':'Страны','nav.services':'Услуги','nav.clinics':'Клиники','nav.how':'Как это работает','nav.compare':'Цены','nav.contacts':'Контакты',
   'featured.kicker':'Выбор редакции','featured.title':'Рекомендуемые клиники','featured.sub':'Две клиники, которые выбирают чаще всего — по соотношению цены, качества и отзывов.','featured.badge':'★ Рекомендуем',
   'compare.kicker':'Цены','compare.title':'Сравнение услуг по странам','compare.sub':'Минимальные цены «под ключ» в каждой стране — выберите направление и посмотрите, где выгоднее.',
   'hero.kicker':'Медицина без границ',
@@ -28,7 +28,8 @@ ru: {
   'how.s3t':'Свяжитесь с нами','how.s3d':'Оставьте заявку — менеджер рассчитает стоимость и поможет с визой.',
   'how.s4t':'Лечитесь и отдыхаете','how.s4d':'Прилетаете, лечитесь, восстанавливаетесь — часто совмещая с отпуском.',
   'footer.line':'Медицинский туризм: Египет · Турция · Казахстан · Вьетнам · Индия',
-  'footer.small':'Демо-проект. Цены и клиники приведены в ознакомительных целях.',
+  'footer.legal':'© 2026 WorldMedo. Все права защищены.','footer.privacy':'Политика конфиденциальности','footer.terms':'Условия использования','footer.contacts':'Контакты',
+  'contacts.kicker':'Связь','contacts.title':'Мы на связи','contacts.sub':'Ответим в течение часа — подберём клинику и рассчитаем стоимость.',
   'modal.about':'О клинике','modal.procedures':'Процедуры и программы','modal.included':'Что включено',
   'modal.site':'Сайт клиники','modal.contact':'Связаться с менеджером','modal.ask':'Спросить ИИ об этой клинике',
   'chat.sub':'помощник по медтуризму','chat.placeholder':'Например: лечение зубов в Турции',
@@ -45,7 +46,7 @@ ru: {
   'chat.bookPrefix':'Хочу записаться в ',
 },
 en: {
-  'nav.countries':'Countries','nav.services':'Services','nav.clinics':'Clinics','nav.how':'How it works','nav.compare':'Prices',
+  'nav.countries':'Countries','nav.services':'Services','nav.clinics':'Clinics','nav.how':'How it works','nav.compare':'Prices','nav.contacts':'Contacts',
   'featured.kicker':'Editors pick','featured.title':'Recommended clinics','featured.sub':'The two most chosen clinics — best value for price, quality and reviews.','featured.badge':'★ Recommended',
   'compare.kicker':'Prices','compare.title':'Service comparison by country','compare.sub':'Lowest all-inclusive prices in each country — pick a direction and see where its cheaper.',
   'hero.kicker':'Medicine without borders',
@@ -68,7 +69,8 @@ en: {
   'how.s3t':'Contact us','how.s3d':'Leave a request — a manager will calculate the cost and help with your visa.',
   'how.s4t':'Get treated & relax','how.s4d':'Fly in, get treated, recover — often combined with a vacation.',
   'footer.line':'Medical tourism: Egypt · Turkey · Kazakhstan · Vietnam · India',
-  'footer.small':'Demo project. Prices and clinics are for reference only.',
+  'footer.legal':'© 2026 WorldMedo. All rights reserved.','footer.privacy':'Privacy Policy','footer.terms':'Terms of Use','footer.contacts':'Contacts',
+  'contacts.kicker':'Contact','contacts.title':'Get in touch','contacts.sub':'We reply within an hour — we will match a clinic and calculate the cost.',
   'modal.about':'About the clinic','modal.procedures':'Procedures & programs','modal.included':'What is included',
   'modal.site':'Clinic website','modal.contact':'Contact a manager','modal.ask':'Ask AI about this clinic',
   'chat.sub':'medical tourism assistant','chat.placeholder':'e.g. dental treatment in Turkey',
@@ -85,7 +87,7 @@ en: {
   'chat.bookPrefix':'I want to book ',
 },
 tr: {
-  'nav.countries':'Ülkeler','nav.services':'Hizmetler','nav.clinics':'Klinikler','nav.how':'Nasıl çalışır','nav.compare':'Fiyatlar',
+  'nav.countries':'Ülkeler','nav.services':'Hizmetler','nav.clinics':'Klinikler','nav.how':'Nasıl çalışır','nav.compare':'Fiyatlar','nav.contacts':'İletişim',
   'featured.kicker':'Editör seçimi','featured.title':'Önerilen klinikler','featured.sub':'En çok tercih edilen iki klinik — fiyat, kalite ve yorumlar açısından en iyisi.','featured.badge':'★ Önerilen',
   'compare.kicker':'Fiyatlar','compare.title':'Ülkelere göre hizmet karşılaştırması','compare.sub':'Her ülkedeki en düşük her şey dahil fiyatlar — yön seçin, nerede ucuz olduğuna bakın.',
   'hero.kicker':'Sınırsız tıp',
@@ -108,7 +110,8 @@ tr: {
   'how.s3t':'Bizimle iletişime geçin','how.s3d':'Talep bırakın — yönetici maliyeti hesaplar ve vize konusunda yardımcı olur.',
   'how.s4t':'Tedavi olun ve dinlenin','how.s4d':'Gelin, tedavi olun, iyileşin — çoğu zaman tatille birleştirilir.',
   'footer.line':'Tıbbi turizm: Mısır · Türkiye · Kazakistan · Vietnam · Hindistan',
-  'footer.small':'Demo proje. Fiyatlar ve klinikler bilgilendirme amaçlıdır.',
+  'footer.legal':'© 2026 WorldMedo. Tüm hakları saklıdır.','footer.privacy':'Gizlilik Politikası','footer.terms':'Kullanım Koşulları','footer.contacts':'İletişim',
+  'contacts.kicker':'İletişim','contacts.title':'Bize ulaşın','contacts.sub':'Bir saat içinde döneriz — klinik eşleştirir ve maliyet hesaplarız.',
   'modal.about':'Klinik hakkında','modal.procedures':'İşlemler ve programlar','modal.included':'Neler dahil',
   'modal.site':'Klinik sitesi','modal.contact':'Yöneticiyle iletişime geç','modal.ask':'Bu klinik hakkında yapay zekâya sor',
   'chat.sub':'tıbbi turizm asistanı','chat.placeholder':'Örn: Türkiye\'de diş tedavisi',

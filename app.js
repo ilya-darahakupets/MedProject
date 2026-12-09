@@ -415,6 +415,7 @@ function openChat() {
 function closeChat() { chat.open = false; $('#chat-panel').classList.remove('open'); }
 $('#chat-fab').addEventListener('click', () => chat.open ? closeChat() : openChat());
 $('#hero-chat-btn').addEventListener('click', e => { e.preventDefault(); openChat(); });
+$('#contacts-chat-btn')?.addEventListener('click', openChat);
 $('#chat-close').addEventListener('click', closeChat);
 $('#chat-form').addEventListener('submit', e => {
   e.preventDefault();
