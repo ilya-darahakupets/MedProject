@@ -248,6 +248,8 @@ button { font-family:inherit; }
 .clinic-card:hover .clinic-img img { transform:scale(1.06); }
 .clinic-img .price-tag { position:absolute; bottom:12px; left:12px; background:rgba(0,0,0,.72); backdrop-filter:blur(8px); color:#fff; padding:6px 14px; border-radius:99px; font-weight:600; font-size:.82rem; }
 .clinic-img .rating { position:absolute; top:12px; right:12px; background:var(--accent); color:#fff; padding:5px 11px; border-radius:99px; font-weight:600; font-size:.78rem; }
+.clinic-img .view-count, .featured-img .view-count { position:absolute; bottom:12px; right:12px; background:rgba(0,0,0,.72); backdrop-filter:blur(8px); color:#fff; padding:6px 12px; border-radius:99px; font-weight:600; font-size:.76rem; min-width:14px; text-align:center; }
+.clinic-img .view-count:empty, .featured-img .view-count:empty { display:none; }
 .clinic-body { padding:22px; }
 .clinic-body h3 { font-size:1rem; font-weight:700; margin-bottom:4px; letter-spacing:-.01em; }
 .clinic-loc { color:var(--muted); font-size:.8rem; margin-bottom:12px; }

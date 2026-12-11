@@ -18,6 +18,23 @@ async function handleView(request, env) {
   return json({ ok: true });
 }
 
+async function handleViews(env) {
+  const out = {};
+  try {
+    let cursor;
+    do {
+      const list = await env.VIEWS.list({ prefix: 'views:', cursor });
+      for (const k of list.keys) {
+        const m = k.name.match(/^views:(\d+)$/);
+        if (!m) continue;
+        out[m[1]] = parseInt((await env.VIEWS.get(k.name)) || '0', 10);
+      }
+      cursor = list.list_complete ? undefined : list.cursor;
+    } while (cursor);
+  } catch (e) { console.error('views failed', e); }
+  return json({ ok: true, views: out });
+}
+
 async function handleStats(url, env) {
   if (!env.STATS_KEY || url.searchParams.get('key') !== env.STATS_KEY) return json({ ok: false }, 403);
   const out = {};
@@ -39,6 +56,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/view' && request.method === 'POST') return handleView(request, env);
+    if (url.pathname === '/api/views' && request.method === 'GET') return handleViews(env);
     if (url.pathname === '/api/stats' && request.method === 'GET') return handleStats(url, env);
     return env.ASSETS.fetch(request);
   }

@@ -154,7 +154,7 @@ function renderFeatured() {
     return `<div class="featured-card" data-id="${c.id}">
       <div class="featured-img"><img src="${c.img}" alt="${c.name}" loading="lazy">
         <span class="featured-badge">${t('featured.badge')}</span>
-        <span class="price-tag">${c.price}</span></div>
+        <span class="price-tag">${c.price}</span><span class="view-count"></span></div>
       <div class="featured-body">
         <div class="clinic-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)}</div>
         <h3>${c.name}</h3>
@@ -167,6 +167,7 @@ function renderFeatured() {
   $$('.featured-card').forEach(card =>
     card.addEventListener('click', () => openClinic(+card.dataset.id)));
   staggerAnim('#featured-grid');
+  fillViewCounts();
 }
 
 /* ═══════════ PRICE COMPARISON ═══════════ */
@@ -220,6 +221,7 @@ function renderCountryClinics(countryId, serviceId) {
   $('#country-clinics').innerHTML = list.map(clinicCard).join('');
   bindClinicCards('#country-clinics');
   staggerAnim('#country-clinics');
+  fillViewCounts();
 }
 
 /* ═══════════ CLINICS CATALOG ═══════════ */
@@ -233,7 +235,7 @@ function clinicCard(c) {
   return `<div class="clinic-card" data-id="${c.id}">
     <div class="clinic-img"><img src="${c.img}" alt="${c.name}" loading="lazy">
       <button class="cmp-btn ${inCmp?'active':''}" data-cmp="${c.id}" title="${inCmp?t('cmp.remove'):t('cmp.add')}">⇄</button>
-      <span class="price-tag">${c.price}</span><span class="rating">★ ${c.rating}</span></div>
+      <span class="price-tag">${c.price}</span><span class="rating">★ ${c.rating}</span><span class="view-count"></span></div>
     <div class="clinic-body">
       <h3>${c.name}</h3>
       <div class="clinic-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)}</div>
@@ -267,6 +269,7 @@ function renderClinics() {
     : `<p class="clinics-empty">${t('clinics.empty')}</p>`;
   bindClinicCards('#clinics-grid');
   staggerAnim('#clinics-grid');
+  fillViewCounts();
 }
 function bindClinicCards(sel) {
   $$(sel + ' .clinic-card').forEach(card =>
@@ -409,6 +412,20 @@ function trackView(id) {
       body: JSON.stringify({ clinic: id, lang: LANG })
     }).catch(() => {});
   } catch (e) {}
+}
+let viewCounts = {};
+function fillViewCounts() {
+  $$('.clinic-card, .featured-card').forEach(card => {
+    const n = viewCounts[card.dataset.id];
+    const el = card.querySelector('.view-count');
+    if (el) el.textContent = n ? '👁 ' + n : '';
+  });
+}
+function loadViews() {
+  fetch('/api/views').then(r => r.json()).then(d => {
+    viewCounts = (d && d.views) || {};
+    fillViewCounts();
+  }).catch(() => {});
 }
 function closeModal() {
   $('#clinic-modal').classList.remove('open');
@@ -571,4 +588,5 @@ renderComparison();
 renderFilters();
 renderClinics();
 observeReveals();
+loadViews();
 })();
