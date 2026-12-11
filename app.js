@@ -539,6 +539,19 @@ $('#chat-form').addEventListener('submit', e => {
   sendChat(inp.value); inp.value = '';
 });
 
+/* ═══════════ MOBILE NAV ═══════════ */
+const navBurger = $('#nav-burger'), navLinks = $('#nav-links');
+const setNav = open => {
+  navLinks.classList.toggle('open', open);
+  navBurger.textContent = open ? '✕' : '☰';
+  navBurger.setAttribute('aria-expanded', String(open));
+};
+navBurger.addEventListener('click', () => setNav(!navLinks.classList.contains('open')));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setNav(false)));
+document.addEventListener('click', e => {
+  if (navLinks.classList.contains('open') && !e.target.closest('.nav')) setNav(false);
+});
+
 /* ═══════════ INIT ═══════════ */
 applyStaticI18n();
 renderQuick();
