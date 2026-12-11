@@ -400,6 +400,15 @@ function openClinic(id) {
   });
   $('#clinic-modal').classList.add('open');
   document.body.style.overflow = 'hidden';
+  trackView(id);
+}
+function trackView(id) {
+  try {
+    fetch('/api/view', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({ clinic: id, lang: LANG })
+    }).catch(() => {});
+  } catch (e) {}
 }
 function closeModal() {
   $('#clinic-modal').classList.remove('open');
