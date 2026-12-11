@@ -251,7 +251,7 @@ button { font-family:inherit; }
 .clinic-loc { color:var(--muted); font-size:.8rem; margin-bottom:12px; }
 .clinic-tags { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px; }
 .tag { font-size:.7rem; font-weight:600; padding:4px 10px; border-radius:99px; background:var(--bg2); color:var(--muted); border:1px solid var(--border); }
-.clinic-foot { display:flex; justify-content:space-between; align-items:center; }
+.clinic-foot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
 .clinic-price { font-size:.82rem; color:var(--muted); }
 .clinic-price b { font-size:1.1rem; color:var(--accent); font-weight:700; }
 .clinic-more { font-size:.8rem; font-weight:600; color:var(--accent); }
@@ -424,9 +424,45 @@ button { font-family:inherit; }
 /* ═══════ RESPONSIVE ═══════ */
 @media (max-width:900px) {
   .nav-links { display:none; }
+  .filters { position:static; margin-bottom:30px; padding:0; }
+  .hero-stats div + div { border-left:none; padding-left:0; }
+  .hero-stats { gap:22px 28px; }
+}
+@media (max-width:720px) {
+  .nav { padding:12px 5vw; gap:10px; }
+  .nav-right { gap:10px; }
+  .logo { font-size:.95rem; }
+  .lang-select { font-size:.72rem; padding:7px 26px 7px 10px; }
+  .section { padding:76px 6vw; }
+  .section-head { margin-bottom:40px; }
+  .hero-title { font-size:clamp(2.1rem,11vw,2.9rem); }
+  .hero-sub { font-size:.98rem; }
+  .hero-cta .btn { padding:12px 22px; font-size:.88rem; }
+  .hero-stats b { font-size:1.6rem; }
+  .countries-grid, .services-grid { gap:14px; }
+  .country-card, .service-card { padding:26px 20px; border-radius:20px; }
+  .steps { grid-template-columns:1fr; }
+  .step { padding:26px 22px; }
+  .featured-body { padding:22px; }
+  .featured-card { border-radius:20px; }
+  .contacts-card { grid-template-columns:1fr; padding:34px 24px; gap:30px; }
+  .compare-bar { bottom:88px; max-width:calc(100vw - 24px); padding:10px 14px; gap:10px; flex-wrap:wrap; justify-content:center; }
+  #compare-count { font-size:.78rem; }
+  .chat-panel { right:12px; bottom:88px; width:calc(100vw - 24px); height:72vh; }
+  .chat-fab { right:16px; bottom:20px; width:54px; height:54px; font-size:1.2rem; }
+  .modal { border-radius:20px; }
+  .modal-body { padding:24px 20px 30px; }
+  .modal-hero { height:190px; }
+  .clinic-body { padding:18px; }
+  .clinic-img { height:160px; }
+  .cmp-table { min-width:560px; }
+  .filter-btn { padding:8px 14px; font-size:.78rem; }
+  .filter-label { margin:8px 0 0; }
+  .footer-links { flex-wrap:wrap; justify-content:center; gap:12px; }
+  .scroll-hint { display:none; }
 }
 @media (max-width:560px) {
-  .section { padding:80px 6vw; }
-  .hero-stats { gap:24px 32px; }
+  .hero-stats { gap:18px 24px; }
   .hero-stats div + div { border-left:none; padding-left:0; }
+  .booking-card { grid-template-columns:1fr; padding:32px; }
 }
