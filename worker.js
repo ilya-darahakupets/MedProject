@@ -9,12 +9,14 @@ async function handleView(request, env) {
   try { body = await request.json(); } catch { return json({ ok: false }, 400); }
   const clinic = String(body.clinic ?? '');
   if (!/^\d{1,4}$/.test(clinic)) return json({ ok: false }, 400);
+  const name = String(body.name ?? '').trim().slice(0, 120);
   const day = new Date().toISOString().slice(0, 10);
   const keys = [`views:${clinic}`, `views:${clinic}:${day}`];
-  try {
-    const vals = await Promise.all(keys.map(k => env.VIEWS.get(k)));
-    await Promise.all(keys.map((k, i) => env.VIEWS.put(k, String((parseInt(vals[i], 10) || 0) + 1), { expirationTtl: 60 * 60 * 24 * 400 })));
-  } catch (e) { console.error('KV view failed', e); }
+  const writes = keys.map((k, i) =>
+    env.VIEWS.get(k).then(v => env.VIEWS.put(k, String((parseInt(v, 10) || 0) + 1), { expirationTtl: 60 * 60 * 24 * 400 })));
+  if (name) writes.push(env.VIEWS.put(`name:${clinic}`, name, { expirationTtl: 60 * 60 * 24 * 400 }));
+  try { await Promise.all(writes); }
+  catch (e) { console.error('KV view failed', e); }
   return json({ ok: true });
 }
 
@@ -40,16 +42,22 @@ async function handleStats(url, env) {
   const out = {};
   try {
     let cursor;
+    const totals = {};
     do {
       const list = await env.VIEWS.list({ prefix: 'views:', cursor });
       for (const k of list.keys) {
-        if (!/^views:\d+$/.test(k.name)) continue;
-        out[k.name.slice(6)] = parseInt((await env.VIEWS.get(k.name)) || '0', 10);
+        const m = k.name.match(/^views:(\d+)$/);
+        if (!m) continue;
+        totals[m[1]] = parseInt((await env.VIEWS.get(k.name)) || '0', 10);
       }
       cursor = list.list_complete ? undefined : list.cursor;
     } while (cursor);
+    for (const [id, count] of Object.entries(totals)) {
+      const name = (await env.VIEWS.get(`name:${id}`)) || '';
+      out[id] = { name, views: count };
+    }
   } catch (e) { console.error('stats failed', e); return json({ ok: false, error: 'kv error' }, 500); }
-  return json({ ok: true, views: out });
+  return json({ ok: true, clinics: out });
 }
 
 export default {
