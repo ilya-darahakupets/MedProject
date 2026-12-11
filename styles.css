@@ -31,7 +31,7 @@ html[data-theme="graphite"] {
 }
 /* ═══════ BASE ═══════ */
 * { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:auto; }
+html { scroll-behavior:auto; overflow-x:hidden; }
 html.lenis, html.lenis body { height:auto; }
 .lenis.lenis-smooth { scroll-behavior:auto !important; }
 body {
@@ -83,7 +83,8 @@ button { font-family:inherit; }
 
 .lang-select {
   appearance:none; -webkit-appearance:none;
-  padding:8px 32px 8px 14px; border-radius:10px; border:1px solid var(--border);
+  min-width:96px; max-width:110px;
+  padding:8px 30px 8px 14px; border-radius:10px; border:1px solid var(--border);
   background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
   color:var(--text); font-family:inherit; font-size:.8rem; font-weight:600; cursor:pointer;
   transition:border-color .25s;
@@ -141,7 +142,7 @@ button { font-family:inherit; }
 .section-sub { color:var(--muted); margin-top:14px; max-width:580px; margin-left:auto; margin-right:auto; font-size:.98rem; line-height:1.6; }
 
 /* ═══════ COUNTRIES ═══════ */
-.countries-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; }
+.countries-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:18px; }
 .country-card {
   position:relative; border-radius:24px; padding:34px 26px; cursor:pointer;
   background:var(--card); border:1px solid var(--border); box-shadow:var(--shadow);
@@ -154,7 +155,7 @@ button { font-family:inherit; }
 .country-card .count { position:absolute; top:22px; right:22px; font-size:.72rem; font-weight:600; color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, transparent); padding:5px 11px; border-radius:99px; }
 
 /* ═══════ SERVICES ═══════ */
-.services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px; }
+.services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr)); gap:18px; }
 .service-card {
   background:var(--card); border:1px solid var(--border); border-radius:24px; padding:30px;
   box-shadow:var(--shadow); transition:transform .4s cubic-bezier(.25,.8,.25,1), box-shadow .4s; position:relative; cursor:pointer;
@@ -167,7 +168,7 @@ button { font-family:inherit; }
 .save-badge { position:absolute; top:20px; right:20px; font-size:.68rem; font-weight:600; color:#fff; background:var(--accent); padding:4px 10px; border-radius:99px; }
 
 /* ═══════ FEATURED ═══════ */
-.featured-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:24px; }
+.featured-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr)); gap:24px; }
 .featured-card {
   display:grid; grid-template-columns:280px 1fr; background:var(--card);
   border:1px solid var(--border); border-radius:26px; overflow:hidden;
@@ -233,7 +234,7 @@ button { font-family:inherit; }
   color:var(--muted); font-weight:600; font-size:.82rem; cursor:pointer; transition:all .25s; font-family:inherit;
 }
 .filter-btn.active, .filter-btn:hover { background:var(--text); color:var(--bg); border-color:var(--text); }
-.clinics-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px; }
+.clinics-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:22px; }
 .clinic-card {
   background:var(--card); border:1px solid var(--border); border-radius:24px; overflow:hidden;
   box-shadow:var(--shadow); transition:transform .4s cubic-bezier(.25,.8,.25,1), box-shadow .4s; cursor:pointer;
@@ -432,7 +433,8 @@ button { font-family:inherit; }
   .nav { padding:12px 5vw; gap:10px; }
   .nav-right { gap:10px; }
   .logo { font-size:.95rem; }
-  .lang-select { font-size:.72rem; padding:7px 26px 7px 10px; }
+  .lang-select { font-size:.72rem; padding:7px 24px 7px 10px; min-width:88px; max-width:96px; }
+  .lang-select option { font-size:.85rem; }
   .section { padding:76px 6vw; }
   .section-head { margin-bottom:40px; }
   .hero-title { font-size:clamp(2.1rem,11vw,2.9rem); }
@@ -448,7 +450,8 @@ button { font-family:inherit; }
   .contacts-card { grid-template-columns:1fr; padding:34px 24px; gap:30px; }
   .compare-bar { bottom:88px; max-width:calc(100vw - 24px); padding:10px 14px; gap:10px; flex-wrap:wrap; justify-content:center; }
   #compare-count { font-size:.78rem; }
-  .chat-panel { right:12px; bottom:88px; width:calc(100vw - 24px); height:72vh; }
+  .chat-panel { left:12px; right:12px; bottom:0; width:auto; height:82vh; border-radius:20px 20px 0 0; }
+  .chat-panel.open { border-radius:20px 20px 0 0; }
   .chat-fab { right:16px; bottom:20px; width:54px; height:54px; font-size:1.2rem; }
   .modal { border-radius:20px; }
   .modal-body { padding:24px 20px 30px; }
