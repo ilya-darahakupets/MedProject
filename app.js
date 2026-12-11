@@ -158,7 +158,7 @@ function renderFeatured() {
       <div class="featured-body">
         <div class="clinic-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)}</div>
         <h3>${c.name}</h3>
-        <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span><span class="tag">★ ${c.rating}</span></div>
+        <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span><span class="tag">★ ${c.rating}</span>${c.partner ? `<span class="tag partner-tag">★ ${t('partner.badge')}</span>` : ''}</div>
         <p>${clinicText(c,'desc')}</p>
         <ul class="featured-procs">${d.procedures.slice(0,4).map(p=>`<li>${p}</li>`).join('')}</ul>
         <button class="btn btn-primary featured-btn">${t('clinics.more')}</button>
@@ -237,7 +237,7 @@ function clinicCard(c) {
     <div class="clinic-body">
       <h3>${c.name}</h3>
       <div class="clinic-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)}</div>
-      <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span><span class="tag">JCI</span></div>
+      <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span><span class="tag">JCI</span>${c.partner ? `<span class="tag partner-tag">★ ${t('partner.badge')}</span>` : ''}</div>
       <div class="clinic-foot"><span class="clinic-price">${t('clinics.package')} <b>${c.price}</b></span><span class="clinic-more">${t('clinics.more')}</span></div>
     </div></div>`;
 }
@@ -378,7 +378,7 @@ function openClinic(id) {
   $('#modal-body').innerHTML = `
     <div class="modal-hero"><img src="${c.img}"><span class="modal-price">${c.price} · ★ ${c.rating}</span></div>
     <div class="modal-body">
-      <h2>${c.name}</h2>
+      <h2>${c.name}${c.partner ? ` <span class="partner-tag inline">★ ${t('partner.badge')}</span>` : ''}</h2>
       <div class="modal-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)} · ${s.icon} ${svcName(s)}</div>
       <div class="modal-section"><h4>${t('modal.about')}</h4><p>${desc}</p></div>
       <div class="modal-section"><h4>${t('modal.procedures')}</h4>
@@ -389,6 +389,18 @@ function openClinic(id) {
         <button class="btn btn-primary" id="modal-contact">${t('modal.contact')}</button>
         <button class="btn btn-ghost" id="modal-ask-ai">${t('modal.ask')}</button>
       </div>
+      <div class="lead-box">
+        <button class="btn btn-primary" id="lead-toggle" type="button">📋 ${t('lead.btn')}</button>
+        <form class="lead-form hidden" id="lead-form">
+          <input id="lead-name" type="text" placeholder="${t('lead.name')}" required maxlength="80" autocomplete="name">
+          <input id="lead-contact" type="text" placeholder="${t('lead.contact')}" required maxlength="120" autocomplete="tel">
+          <textarea id="lead-comment" rows="2" maxlength="500" placeholder="${t('lead.comment')}"></textarea>
+          <label class="lead-consent"><input type="checkbox" id="lead-consent" required>
+            <span>${t('lead.consent')} <a href="/privacy.html" target="_blank">${t('lead.consentLink')}</a></span></label>
+          <button class="btn btn-primary" type="submit" id="lead-submit">${t('lead.submit')}</button>
+          <p class="lead-msg" id="lead-msg"></p>
+        </form>
+      </div>
     </div>`;
   $('#modal-contact').addEventListener('click', () => {
     closeModal(); openChat();
@@ -398,8 +410,42 @@ function openClinic(id) {
     closeModal(); openChat();
     sendChat(tFill('chat.clinicInfo', { n: c.name, f: flag(c.country), city: cityL(c.city), d: desc, p: c.price, r: c.rating, icon: s.icon, s: svcName(s) }));
   });
+  $('#lead-toggle').addEventListener('click', () => {
+    $('#lead-form').classList.toggle('hidden');
+    $('#lead-name')?.focus();
+  });
+  $('#lead-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const submitBtn = $('#lead-submit'), msg = $('#lead-msg');
+    submitBtn.disabled = true; submitBtn.textContent = t('lead.sending'); msg.textContent = '';
+    fetch('/api/lead', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        clinic: String(c.id), lang: LANG,
+        name: $('#lead-name').value.trim(),
+        contact: $('#lead-contact').value.trim(),
+        comment: $('#lead-comment').value.trim()
+      })
+    }).then(r => r.json()).then(res => {
+      if (res && res.ok) {
+        msg.className = 'lead-msg ok'; msg.textContent = t('lead.ok');
+        $('#lead-form').reset();
+      } else { throw new Error('fail'); }
+    }).catch(() => {
+      msg.className = 'lead-msg err'; msg.textContent = t('lead.err');
+    }).finally(() => { submitBtn.disabled = false; submitBtn.textContent = t('lead.submit'); });
+  });
   $('#clinic-modal').classList.add('open');
   document.body.style.overflow = 'hidden';
+  trackView(id);
+}
+function trackView(id) {
+  try {
+    fetch('/api/view', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({ clinic: id, lang: LANG })
+    }).catch(() => {});
+  } catch (e) {}
 }
 function closeModal() {
   $('#clinic-modal').classList.remove('open');

@@ -374,6 +374,21 @@ button { font-family:inherit; }
 .doctor b { font-size:.85rem; display:block; }
 .doctor span { font-size:.74rem; color:var(--muted); }
 .modal-cta { margin-top:28px; display:flex; gap:12px; flex-wrap:wrap; }
+.lead-box { margin-top:16px; }
+.lead-form { margin-top:12px; display:flex; flex-direction:column; gap:10px; }
+.lead-form.hidden { display:none; }
+.lead-form input, .lead-form textarea {
+  width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border);
+  background:var(--card); color:var(--text); font-size:.88rem; font-family:inherit; resize:vertical;
+}
+.lead-form input:focus, .lead-form textarea:focus { outline:2px solid color-mix(in srgb, var(--accent) 40%, transparent); border-color:var(--accent); }
+.lead-consent { display:flex; gap:8px; align-items:flex-start; font-size:.74rem; color:var(--muted); cursor:pointer; }
+.lead-consent input { margin-top:2px; accent-color:var(--accent); }
+.lead-consent a { color:var(--accent); }
+.lead-msg { font-size:.8rem; margin:0; min-height:1em; }
+.lead-msg.ok { color:#16a34a; } .lead-msg.err { color:#dc2626; }
+.partner-tag { background:linear-gradient(135deg,#f59e0b,#f97316); color:#fff; border:none; }
+.partner-tag.inline { font-size:.68rem; padding:3px 10px; border-radius:99px; vertical-align:middle; font-weight:600; }
 
 /* ═══════ CHAT ═══════ */
 .chat-fab {

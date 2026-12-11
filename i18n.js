@@ -49,6 +49,10 @@ ru: {
   'chat.foundLabel':'🏥 {s} — найдено {n}',
   'chat.bookPrefix':'Хочу записаться в ',
   'chat.consent':'Отправляя сообщение, вы соглашаетесь с','chat.consentLink':'Политикой конфиденциальности',
+  'lead.btn':'Оставить заявку','lead.name':'Ваше имя','lead.contact':'Телефон или Telegram','lead.comment':'Комментарий (необязательно)',
+  'lead.consent':'Я согласен на обработку персональных данных','lead.consentLink':'Политикой конфиденциальности','lead.submit':'Отправить заявку','lead.sending':'Отправляем…',
+  'lead.ok':'Заявка отправлена! Мы свяжемся с вами в течение дня.','lead.err':'Не удалось отправить. Попробуйте ещё раз или напишите нам в Telegram.',
+  'partner.badge':'Партнёр',
 },
 en: {
   'nav.countries':'Countries','nav.services':'Services','nav.clinics':'Clinics','nav.how':'How it works','nav.compare':'Prices','nav.contacts':'Contacts',
@@ -94,6 +98,10 @@ en: {
   'chat.foundLabel':'🏥 {s} — found {n}',
   'chat.bookPrefix':'I want to book ',
   'chat.consent':'By sending a message you agree to the','chat.consentLink':'Privacy Policy',
+  'lead.btn':'Leave a request','lead.name':'Your name','lead.contact':'Phone or Telegram','lead.comment':'Comment (optional)',
+  'lead.consent':'I agree to the processing of my personal data','lead.consentLink':'Privacy Policy','lead.submit':'Send request','lead.sending':'Sending…',
+  'lead.ok':'Request sent! We will contact you within a day.','lead.err':'Could not send. Please try again or message us on Telegram.',
+  'partner.badge':'Partner',
 },
 tr: {
   'nav.countries':'Ülkeler','nav.services':'Hizmetler','nav.clinics':'Klinikler','nav.how':'Nasıl çalışır','nav.compare':'Fiyatlar','nav.contacts':'İletişim',
@@ -139,6 +147,10 @@ tr: {
   'chat.foundLabel':'🏥 {s} — {n} bulundu',
   'chat.bookPrefix':'Şu kliniğe kaydolmak istiyorum: ',
   'chat.consent':'Mesaj göndererek şu politikayı kabul etmiş olursunuz:','chat.consentLink':'Gizlilik Politikası',
+  'lead.btn':'Talep bırak','lead.name':'Adınız','lead.contact':'Telefon veya Telegram','lead.comment':'Yorum (isteğe bağlı)',
+  'lead.consent':'Kişisel verilerimin işlenmesini kabul ediyorum','lead.consentLink':'Gizlilik Politikası','lead.submit':'Talebi gönder','lead.sending':'Gönderiliyor…',
+  'lead.ok':'Talebiniz alındı! Bir gün içinde size dönüş yapacağız.','lead.err':'Gönderilemedi. Tekrar deneyin veya Telegram\'dan yazın.',
+  'partner.badge':'Ortak',
 },
 };
 
