@@ -2,15 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "medproject",
   "compatibility_date": "2026-12-07",
-  "main": "worker.js",
   "assets": {
-    "directory": ".",
-    "binding": "ASSETS"
-  },
-  "kv_namespaces": [
-    {
-      "binding": "VIEWS",
-      "id": "PASTE_KV_NAMESPACE_ID_HERE"
-    }
-  ]
+    "directory": "."
+  }
 }
