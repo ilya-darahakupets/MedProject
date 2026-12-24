@@ -137,7 +137,7 @@ function renderServices() {
     if (!n) return '';
     return `<div class="service-card" data-service="${s.id}">
       <div class="save-badge">${svcSave(s)}</div>
-      <div class="icon">${s.icon}</div>
+      <img class="svc-img" src="${s.img}" alt="${svcName(s)}" loading="lazy">
       <h3>${svcName(s)}</h3>
       <p>${svcDesc(s)}</p>
       <div class="price-range">${n} ${t('clinics.count')}</div>
