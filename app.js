@@ -15,7 +15,10 @@ const ctrName = c => ctrL(c, 'name');
 const ctrDesc = c => ctrL(c, 'desc');
 const flag = id => ctry(id)?.flag || '🏳️';
 const ctryName = id => { const c = ctry(id); return c ? ctrName(c) : id; };
-const priceOf = c => c.price || t('clinics.priceOnRequest');
+const priceOf = c => {
+  if (!c.price) return t('clinics.priceOnRequest');
+  return LANG === 'tr' ? c.price + "'den başlayan" : t('clinics.from') + ' ' + c.price;
+};
 const clinicsBy = (serviceId, countryId) => CLINICS.filter(c =>
   (!serviceId || c.service === serviceId) && (!countryId || c.country === countryId));
 
@@ -189,7 +192,7 @@ function renderComparison() {
     html += `<tr><td class="row-head"><span class="row-icon">${s.icon}</span>${svcName(s)}</td>` +
       COUNTRIES.map(c => {
         const v = minFor(s.id, c.id);
-        return `<td class="${v != null ? 'has' : ''}">${v != null ? t('clinics.from') + ' ' + fmt(v) : '—'}</td>`;
+        return `<td class="${v != null ? 'has' : ''}">${v != null ? (LANG === 'tr' ? fmt(v) + "'den başlayan" : t('clinics.from') + ' ' + fmt(v)) : '—'}</td>`;
       }).join('') + '</tr>';
   });
   html += '</tbody>';
