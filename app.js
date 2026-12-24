@@ -15,6 +15,7 @@ const ctrName = c => ctrL(c, 'name');
 const ctrDesc = c => ctrL(c, 'desc');
 const flag = id => ctry(id)?.flag || '🏳️';
 const ctryName = id => { const c = ctry(id); return c ? ctrName(c) : id; };
+const priceOf = c => c.price || t('clinics.priceOnRequest');
 const clinicsBy = (serviceId, countryId) => CLINICS.filter(c =>
   (!serviceId || c.service === serviceId) && (!countryId || c.country === countryId));
 
@@ -130,12 +131,13 @@ function renderCountries() {
 function renderServices() {
   $('#services-grid').innerHTML = SERVICES.map(s => {
     const n = CLINICS.filter(c => c.service === s.id).length;
+    if (!n) return '';
     return `<div class="service-card" data-service="${s.id}">
       <div class="save-badge">${svcSave(s)}</div>
       <div class="icon">${s.icon}</div>
       <h3>${svcName(s)}</h3>
       <p>${svcDesc(s)}</p>
-      <div class="price-range">${n} ${t('clinics.count')} · ${t('clinics.from')} $1 500</div>
+      <div class="price-range">${n} ${t('clinics.count')}</div>
     </div>`;
   }).join('');
   $$('.service-card').forEach(card => card.addEventListener('click', () => {
@@ -145,7 +147,7 @@ function renderServices() {
 }
 
 /* ═══════════ FEATURED CLINICS ═══════════ */
-const FEATURED_IDS = [5, 16]; // Anatolia Hair (TR) + Apollo Cancer (IN)
+const FEATURED_IDS = [2, 13]; // Memorial Şişli (TR, ЭКО) + Medanta (IN, кардиология)
 function renderFeatured() {
   const list = FEATURED_IDS.map(id => CLINICS.find(c => c.id === id)).filter(Boolean);
   $('#featured-grid').innerHTML = list.map(c => {
@@ -154,11 +156,11 @@ function renderFeatured() {
     return `<div class="featured-card" data-id="${c.id}">
       <div class="featured-img"><img src="${c.img}" alt="${c.name}" loading="lazy">
         <span class="featured-badge">${t('featured.badge')}</span>
-        <span class="price-tag">${c.price}</span></div>
+        <span class="price-tag">${priceOf(c)}</span></div>
       <div class="featured-body">
         <div class="clinic-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)}</div>
         <h3>${c.name}</h3>
-        <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span><span class="tag">★ ${c.rating}</span>${c.partner ? `<span class="tag partner-tag">★ ${t('partner.badge')}</span>` : ''}</div>
+        <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span>${c.acc ? `<span class="tag">${c.acc}</span>` : ''}${c.partner ? `<span class="tag partner-tag">★ ${t('partner.badge')}</span>` : ''}</div>
         <p>${clinicText(c,'desc')}</p>
         <ul class="featured-procs">${d.procedures.slice(0,4).map(p=>`<li>${p}</li>`).join('')}</ul>
         <button class="btn btn-primary featured-btn">${t('clinics.more')}</button>
@@ -171,7 +173,7 @@ function renderFeatured() {
 
 /* ═══════════ PRICE COMPARISON ═══════════ */
 const priceNum = c => {
-  const m = c.price.match(/(\d[\d\s ]*)/);
+  const m = (c.price || '').match(/(\d[\d\s ]*)/);
   return m ? parseInt(m[1].replace(/\s/g,''), 10) : null;
 };
 function renderComparison() {
@@ -233,17 +235,18 @@ function clinicCard(c) {
   return `<div class="clinic-card" data-id="${c.id}">
     <div class="clinic-img"><img src="${c.img}" alt="${c.name}" loading="lazy">
       <button class="cmp-btn ${inCmp?'active':''}" data-cmp="${c.id}" title="${inCmp?t('cmp.remove'):t('cmp.add')}">⇄</button>
-      <span class="price-tag">${c.price}</span><span class="rating">★ ${c.rating}</span></div>
+      <span class="price-tag">${priceOf(c)}</span></div>
     <div class="clinic-body">
       <h3>${c.name}</h3>
       <div class="clinic-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)}</div>
-      <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span><span class="tag">JCI</span>${c.partner ? `<span class="tag partner-tag">★ ${t('partner.badge')}</span>` : ''}</div>
-      <div class="clinic-foot"><span class="clinic-price">${t('clinics.package')} <b>${c.price}</b></span><span class="clinic-more">${t('clinics.more')}</span></div>
+      <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span>${c.acc ? `<span class="tag">${c.acc}</span>` : ''}${c.partner ? `<span class="tag partner-tag">★ ${t('partner.badge')}</span>` : ''}</div>
+      <div class="clinic-foot"><span class="clinic-price">${t('clinics.package')} <b>${priceOf(c)}</b></span><span class="clinic-more">${t('clinics.more')}</span></div>
     </div></div>`;
 }
 function renderFilters() {
   const svcBtns = SERVICES.map(s =>
-    `<button class="filter-btn ${activeService===s.id?'active':''}" data-f="service" data-v="${s.id}">${s.icon} ${svcName(s)}</button>`).join('');
+    CLINICS.some(c => c.service === s.id)
+      ? `<button class="filter-btn ${activeService===s.id?'active':''}" data-f="service" data-v="${s.id}">${s.icon} ${svcName(s)}</button>` : '').join('');
   const ctrBtns = COUNTRIES.map(c =>
     `<button class="filter-btn ${activeCountry===c.id?'active':''}" data-f="country" data-v="${c.id}">${c.flag} ${ctrName(c)}</button>`).join('');
   $('#clinic-filters').innerHTML =
@@ -302,8 +305,8 @@ function openCompare() {
   const list = [...cmpSet].map(id => CLINICS.find(c => c.id === id)).filter(Boolean);
   if (!list.length) return;
   const rows = [
-    [t('cmp.price'), c => c.price],
-    [t('cmp.rating'), c => '★ ' + c.rating],
+    [t('cmp.price'), c => priceOf(c)],
+    [t('cmp.acc'), c => c.acc || '—'],
     [t('cmp.country'), c => flag(c.country) + ' ' + ctryName(c.country)],
     [t('cmp.city'), c => cityL(c.city)],
     [t('cmp.service'), c => { const s = svc(c.service); return s.icon + ' ' + svcName(s); }],
@@ -351,7 +354,7 @@ function initMap() {
     const marker = L.marker(c.geo).addTo(mapInstance).bindPopup(`
       <div style="font-family:Inter,sans-serif;min-width:180px">
         <b>${c.name}</b><br>
-        <span style="color:#666;font-size:.85rem">${flag(c.country)} ${cityL(c.city)} · ${c.price} · ★ ${c.rating}</span><br>
+        <span style="color:#666;font-size:.85rem">${flag(c.country)} ${cityL(c.city)} · ${priceOf(c)}${c.acc ? ' · ' + c.acc : ''}</span><br>
         <span style="font-size:.82rem">${s.icon} ${svcName(s)}</span><br>
         <a href="#" class="map-detail" data-id="${c.id}" style="color:#0071e3;font-weight:600">${t('cmp.details')} →</a>
       </div>`);
@@ -376,10 +379,12 @@ function openClinic(id) {
   const desc = clinicText(c, 'desc');
   const d = clinicText(c, 'details');
   $('#modal-body').innerHTML = `
-    <div class="modal-hero"><img src="${c.img}"><span class="modal-price">${c.price} · ★ ${c.rating}</span></div>
+    <div class="modal-hero"><img src="${c.img}"><span class="modal-price">${priceOf(c)}${c.acc ? ' · ' + c.acc : ''}</span></div>
     <div class="modal-body">
       <h2>${c.name}${c.partner ? ` <span class="partner-tag inline">★ ${t('partner.badge')}</span>` : ''}</h2>
       <div class="modal-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)} · ${s.icon} ${svcName(s)}</div>
+      <div class="modal-loc" style="color:var(--muted);font-size:.85rem">${c.addr}</div>
+      <div class="modal-loc" style="font-size:.85rem">📞 ${c.phone} · ✉️ <a href="mailto:${c.email}" style="color:var(--accent)">${c.email}</a></div>
       <div class="modal-section"><h4>${t('modal.about')}</h4><p>${desc}</p></div>
       <div class="modal-section"><h4>${t('modal.procedures')}</h4>
         <ul>${d.procedures.map(p => `<li>${p}</li>`).join('')}</ul></div>
@@ -396,7 +401,7 @@ function openClinic(id) {
   });
   $('#modal-ask-ai').addEventListener('click', () => {
     closeModal(); openChat();
-    sendChat(tFill('chat.clinicInfo', { n: c.name, f: flag(c.country), city: cityL(c.city), d: desc, p: c.price, r: c.rating, icon: s.icon, s: svcName(s) }));
+    sendChat(tFill('chat.clinicInfo', { n: c.name, f: flag(c.country), city: cityL(c.city), d: desc, p: priceOf(c), a: c.acc ? ' · 🏅 ' + c.acc : '', icon: s.icon, s: svcName(s) }));
   });
   $('#clinic-modal').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -462,7 +467,7 @@ function clinicsMsg(list, headerText) {
         <img src="${c.img}" alt=""><div>
         <b>${c.name}</b>
         <span>📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)} · ${s.icon} ${svcName(s)}</span><br>
-        <span class="p">${c.price} · ★ ${c.rating}</span>
+        <span class="p">${priceOf(c)}${c.acc ? ' · ' + c.acc : ''}</span>
       </div></div>`;
     }).join('') + `<div style="font-size:.78rem;color:var(--muted)">${t('chat.tapHint')}</div>`;
   $('#chat-messages').appendChild(div);
@@ -482,7 +487,7 @@ function aiReply(text) {
     const desc = clinicText(byName, 'desc');
     addMsg(tFill('chat.clinicInfo', {
       n: byName.name, f: flag(byName.country), city: cityL(byName.city),
-      d: desc, p: byName.price, r: byName.rating, icon: s.icon, s: svcName(s)
+      d: desc, p: priceOf(byName), a: byName.acc ? ' · 🏅 ' + byName.acc : '', icon: s.icon, s: svcName(s)
     }));
     clinicsMsg([byName], '');
     return;
