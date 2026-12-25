@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#f5f8ff"/><stop offset="1" stop-color="#edf1fb"/>
+<stop offset="0" stop-color="#fdf4f5"/><stop offset="1" stop-color="#f9e8ea"/>
 </linearGradient></defs>
 <rect width="800" height="450" fill="url(#g)"/>
-<circle cx="700" cy="60" r="120" fill="#dbe6f7" opacity=".5"/>
-<circle cx="90" cy="400" r="90" fill="#dbe6f7" opacity=".4"/>
-<g fill="none" stroke="#4a7ec2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="700" cy="60" r="120" fill="#d6455b" opacity=".10"/>
+<circle cx="90" cy="400" r="90" fill="#d6455b" opacity=".08"/>
+<g fill="none" stroke="#d6455b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
 <path d="M400 140 C340 140 300 180 300 240 C300 320 370 370 400 410 C430 370 500 320 500 240 C500 180 460 140 400 140 Z"/>
 <path d="M400 175 C365 175 340 205 340 245 C340 295 380 330 400 355 C420 330 460 295 460 245 C460 205 435 175 400 175 Z" opacity=".55"/>
 <path d="M580 140 C620 170 620 250 580 280 C555 300 540 300 540 300" opacity=".7"/>
 <path d="M560 190 C575 205 575 235 560 255" opacity=".7"/>
-<circle cx="600" cy="240" r="13" fill="ACC" stroke="none" opacity=".85"/>
+<circle cx="600" cy="240" r="13" fill="#d6455b" stroke="none" opacity=".85"/>
 </g></svg>

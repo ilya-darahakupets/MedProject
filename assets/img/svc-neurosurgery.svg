@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#f5f8ff"/><stop offset="1" stop-color="#edf1fb"/>
+<stop offset="0" stop-color="#f6f7fe"/><stop offset="1" stop-color="#edf0fa"/>
 </linearGradient></defs>
 <rect width="800" height="450" fill="url(#g)"/>
-<circle cx="700" cy="60" r="120" fill="#dbe6f7" opacity=".5"/>
-<circle cx="90" cy="400" r="90" fill="#dbe6f7" opacity=".4"/>
-<g fill="none" stroke="#4a7ec2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="700" cy="60" r="120" fill="#5b7fd6" opacity=".10"/>
+<circle cx="90" cy="400" r="90" fill="#5b7fd6" opacity=".08"/>
+<g fill="none" stroke="#5b7fd6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
 <path d="M400 138 C490 138 556 196 556 272 C556 348 490 398 400 398 C310 398 244 348 244 272 C244 196 310 138 400 138 Z"/>
 <path d="M338 226 C368 208 390 216 400 236 C410 254 436 244 456 264 C476 282 466 314 434 314" opacity=".7"/>
 <circle cx="470" cy="180" r="52" stroke-dasharray="10 12"/>
-<circle cx="470" cy="180" r="9" fill="#4a7ec2" stroke="none"/>
+<circle cx="470" cy="180" r="9" fill="#5b7fd6" stroke="none"/>
 </g></svg>
