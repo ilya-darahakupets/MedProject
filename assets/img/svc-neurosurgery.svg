@@ -6,8 +6,12 @@
 <circle cx="700" cy="60" r="120" fill="#5b7fd6" opacity=".10"/>
 <circle cx="90" cy="400" r="90" fill="#5b7fd6" opacity=".08"/>
 <g fill="none" stroke="#5b7fd6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-<path d="M400 138 C490 138 556 196 556 272 C556 348 490 398 400 398 C310 398 244 348 244 272 C244 196 310 138 400 138 Z"/>
-<path d="M338 226 C368 208 390 216 400 236 C410 254 436 244 456 264 C476 282 466 314 434 314" opacity=".7"/>
-<circle cx="470" cy="180" r="52" stroke-dasharray="10 12"/>
-<circle cx="470" cy="180" r="9" fill="#5b7fd6" stroke="none"/>
+<path d="M400 142 C478 142 542 192 546 268 C550 344 498 396 400 400 C302 396 250 344 254 268 C258 192 322 142 400 142 Z"/>
+<path d="M400 168 C392 236 408 306 400 372" opacity=".55"/>
+<path d="M298 228 C328 208 358 214 372 240" opacity=".55"/>
+<path d="M428 240 C442 214 472 208 502 228" opacity=".55"/>
+<path d="M308 322 C338 342 368 340 384 320" opacity=".55"/>
+<path d="M416 320 C432 340 462 342 492 322" opacity=".55"/>
+<circle cx="472" cy="182" r="50" stroke-dasharray="9 11"/>
+<circle cx="472" cy="182" r="8" fill="#5b7fd6" stroke="none"/>
 </g></svg>
