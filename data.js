@@ -9,16 +9,16 @@ const COUNTRIES = [
 ];
 
 const SERVICES = [
-  { id:'oncology',     icon:'🎗️', img:'/assets/img/svc-oncology.svg', name:'Лечение рака',        desc:'Химиотерапия, иммунотерапия, радиотерапия в аккредитованных онкоцентрах.', save:'экономия до 75%' },
+  { id:'oncology',     icon:'🎗️', img:'/assets/img/svc-oncology.jpg', name:'Лечение рака',        desc:'Химиотерапия, иммунотерапия, радиотерапия в аккредитованных онкоцентрах.', save:'экономия до 75%' },
   { id:'hair',         icon:'💇',  img:'/assets/img/svc-hair.svg', name:'Трансплантация волос',desc:'FUE/FUT-технологии, до 5000 графтов, результат на всю жизнь.', save:'экономия до 70%' },
-  { id:'dental',       icon:'🦷',  img:'/assets/img/svc-dental.svg', name:'Стоматология',         desc:'Импланты, виниры, полное восстановление зубов «под ключ».', save:'экономия до 80%' },
-  { id:'ophthalmology',icon:'👁️', img:'/assets/img/svc-ophthalmology.svg', name:'Офтальмология',        desc:'Лазерная коррекция зрения, катаракта, операции на сетчатке.', save:'экономия до 65%' },
-  { id:'ivf',          icon:'🧬',  img:'/assets/img/svc-ivf.svg', name:'ЭКО и репродукция',    desc:'ЭКО, ICSI, донорство, криоконсервация — легально и прозрачно.', save:'экономия до 60%' },
-  { id:'plastic',      icon:'✨',  img:'/assets/img/svc-plastic.svg', name:'Пластическая хирургия',desc:'Ринопластика, маммопластика, блефаропластика у топ-хирургов.', save:'экономия до 70%' },
-  { id:'cardiology',   icon:'❤️',  img:'/assets/img/svc-cardiology.svg', name:'Кардиология',          desc:'АКШ, стентирование, TAVI — операции на открытом сердце мирового уровня.', save:'экономия до 75%' },
-  { id:'orthopedics',  icon:'🦴',  img:'/assets/img/svc-orthopedics.svg', name:'Ортопедия',            desc:'Эндопротезирование суставов, позвоночник, спортивные травмы.', save:'экономия до 70%' },
-  { id:'neurosurgery', icon:'🧠',  img:'/assets/img/svc-neurosurgery.svg', name:'Нейрохирургия',        desc:'Опухоли и сосуды головного мозга, позвоночник, нейро-реанимация.', save:'экономия до 70%' },
-  { id:'diagnostics',  icon:'🩺',  img:'/assets/img/svc-diagnostics.svg', name:'Диагностика и check-up',desc:'МРТ, КТ, ПЭТ-КТ, лаборатории, комплексные обследования.', save:'экономия до 75%' },
+  { id:'dental',       icon:'🦷',  img:'/assets/img/svc-dental.jpg', name:'Стоматология',         desc:'Импланты, виниры, полное восстановление зубов «под ключ».', save:'экономия до 80%' },
+  { id:'ophthalmology',icon:'👁️', img:'/assets/img/svc-ophthalmology.jpg', name:'Офтальмология',        desc:'Лазерная коррекция зрения, катаракта, операции на сетчатке.', save:'экономия до 65%' },
+  { id:'ivf',          icon:'🧬',  img:'/assets/img/svc-ivf.jpg', name:'ЭКО и репродукция',    desc:'ЭКО, ICSI, донорство, криоконсервация — легально и прозрачно.', save:'экономия до 60%' },
+  { id:'plastic',      icon:'✨',  img:'/assets/img/svc-plastic.jpg', name:'Пластическая хирургия',desc:'Ринопластика, маммопластика, блефаропластика у топ-хирургов.', save:'экономия до 70%' },
+  { id:'cardiology',   icon:'❤️',  img:'/assets/img/svc-cardiology.jpg', name:'Кардиология',          desc:'АКШ, стентирование, TAVI — операции на открытом сердце мирового уровня.', save:'экономия до 75%' },
+  { id:'orthopedics',  icon:'🦴',  img:'/assets/img/svc-orthopedics.jpg', name:'Ортопедия',            desc:'Эндопротезирование суставов, позвоночник, спортивные травмы.', save:'экономия до 70%' },
+  { id:'neurosurgery', icon:'🧠',  img:'/assets/img/svc-neurosurgery.jpg', name:'Нейрохирургия',        desc:'Опухоли и сосуды головного мозга, позвоночник, нейро-реанимация.', save:'экономия до 70%' },
+  { id:'diagnostics',  icon:'🩺',  img:'/assets/img/svc-diagnostics.jpg', name:'Диагностика и check-up',desc:'МРТ, КТ, ПЭТ-КТ, лаборатории, комплексные обследования.', save:'экономия до 75%' },
 ];
 
 const img = seed => `/assets/img/${seed}.jpg`;
