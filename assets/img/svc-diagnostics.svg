@@ -5,8 +5,10 @@
 <rect width="800" height="450" fill="url(#g)"/>
 <circle cx="700" cy="60" r="120" fill="#dbe6f7" opacity=".5"/>
 <circle cx="90" cy="400" r="90" fill="#dbe6f7" opacity=".4"/>
-<g fill="none" stroke="#4a7ec2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-<rect x="322" y="168" width="156" height="196" rx="20"/>
-<rect x="368" y="138" width="64" height="36" rx="10"/>
-<path d="M356 282 L390 314 L452 244"/>
+<g fill="none" stroke="#4a7ec2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="400" cy="140" r="34"/>
+<path d="M400 190 C356 190 330 216 326 258 L322 330 C320 372 344 396 384 396 L416 396 C456 396 480 372 478 330 L474 258 C470 216 444 190 400 190 Z"/>
+<path d="M340 300 H460 M340 340 H460" opacity=".5"/>
+<path d="M250 120 L550 120" opacity=".4" stroke-dasharray="4 12"/>
+<path d="M286 300 h28 M286 340 h28" opacity=".6"/>
 </g></svg>
