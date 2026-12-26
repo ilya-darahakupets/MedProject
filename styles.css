@@ -260,8 +260,8 @@ button { font-family:inherit; }
 .clinic-price b { font-size:1.1rem; color:var(--accent); font-weight:700; }
 .clinic-more { font-size:.8rem; font-weight:600; color:var(--accent); }
 .clinic-mini-map { height:120px; background:var(--bg2); border:1px solid var(--border); border-radius:14px; overflow:hidden; position:relative; margin-top:14px; }
+.modal-mini-map { height:200px; margin:18px 0 4px; }
 .clinic-mini-map .leaflet-container { height:100%; width:100%; background:transparent !important; }
-.featured-card .clinic-mini-map { margin:16px 0 4px; }
 .mini-pin { background:transparent; border:none; }
 .mini-pin i { display:block; width:14px; height:14px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:var(--accent); border:2.5px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.35); }
 .clinics-hint { text-align:center; color:var(--muted); font-size:.8rem; margin:-24px 0 30px; }

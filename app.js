@@ -174,7 +174,6 @@ function renderFeatured() {
         <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span>${c.acc ? `<span class="tag">${c.acc}</span>` : ''}${c.partner ? `<span class="tag partner-tag">★ ${t('partner.badge')}</span>` : ''}</div>
         <p>${clinicText(c,'desc')}</p>
         <ul class="featured-procs">${d.procedures.slice(0,4).map(p=>`<li>${p}</li>`).join('')}</ul>
-        ${c.geo ? `<div class="clinic-mini-map" data-geo="${c.geo[0]},${c.geo[1]}"></div>` : ''}
         <button class="btn btn-primary featured-btn">${t('clinics.more')}</button>
       </div></div>`;
   }).join('');
@@ -256,7 +255,6 @@ function clinicCard(c) {
       <div class="clinic-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)}</div>
       <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span>${c.acc ? `<span class="tag">${c.acc}</span>` : ''}${c.partner ? `<span class="tag partner-tag">★ ${t('partner.badge')}</span>` : ''}</div>
       <div class="clinic-foot"><span class="clinic-price">${t('clinics.package')} <b>${priceOf(c)}</b></span><span class="clinic-more">${t('clinics.more')}</span></div>
-      ${c.geo ? `<div class="clinic-mini-map" data-geo="${c.geo[0]},${c.geo[1]}"></div>` : ''}
     </div></div>`;
 }
 function renderFilters() {
@@ -435,6 +433,7 @@ function openClinic(id) {
   const s = svc(c.service);
   const desc = clinicText(c, 'desc');
   const d = clinicText(c, 'details');
+  destroyMiniMaps($('#clinic-modal'));
   $('#modal-body').innerHTML = `
     <div class="modal-hero"><img src="${c.img}"><span class="modal-price">${priceOf(c)}${c.acc ? ' · ' + c.acc : ''}</span></div>
     <div class="modal-body">
@@ -442,6 +441,7 @@ function openClinic(id) {
       <div class="modal-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)} · ${s.icon} ${svcName(s)}</div>
       <div class="modal-loc" style="color:var(--muted);font-size:.85rem">${c.addr}</div>
       <div class="modal-loc" style="font-size:.85rem">📞 ${c.phone} · ✉️ <a href="mailto:${c.email}" style="color:var(--accent)">${c.email}</a></div>
+      ${c.geo ? `<div class="clinic-mini-map modal-mini-map" data-geo="${c.geo[0]},${c.geo[1]}"></div>` : ''}
       <div class="modal-section"><h4>${t('modal.about')}</h4><p>${desc}</p></div>
       <div class="modal-section"><h4>${t('modal.procedures')}</h4>
         <ul>${d.procedures.map(p => `<li>${p}</li>`).join('')}</ul></div>
@@ -462,6 +462,8 @@ function openClinic(id) {
   });
   $('#clinic-modal').classList.add('open');
   document.body.style.overflow = 'hidden';
+  const mm = $('#modal-body .clinic-mini-map');
+  if (mm) initMiniMap(mm);
   mapInstance?.closePopup();
   trackView(id, c.name);
 }
