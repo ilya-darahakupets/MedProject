@@ -168,13 +168,13 @@ function renderFeatured() {
       <div class="featured-img"><img src="${c.img}" alt="${c.name}" loading="lazy">
         <span class="featured-badge">${t('featured.badge')}</span>
         <span class="price-tag">${priceOf(c)}</span></div>
-      ${c.geo ? `<div class="clinic-mini-map" data-geo="${c.geo[0]},${c.geo[1]}"></div>` : ''}
       <div class="featured-body">
         <div class="clinic-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)}</div>
         <h3>${c.name}</h3>
         <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span>${c.acc ? `<span class="tag">${c.acc}</span>` : ''}${c.partner ? `<span class="tag partner-tag">★ ${t('partner.badge')}</span>` : ''}</div>
         <p>${clinicText(c,'desc')}</p>
         <ul class="featured-procs">${d.procedures.slice(0,4).map(p=>`<li>${p}</li>`).join('')}</ul>
+        ${c.geo ? `<div class="clinic-mini-map" data-geo="${c.geo[0]},${c.geo[1]}"></div>` : ''}
         <button class="btn btn-primary featured-btn">${t('clinics.more')}</button>
       </div></div>`;
   }).join('');
@@ -251,12 +251,12 @@ function clinicCard(c) {
     <div class="clinic-img"><img src="${c.img}" alt="${c.name}" loading="lazy">
       <button class="cmp-btn ${inCmp?'active':''}" data-cmp="${c.id}" title="${inCmp?t('cmp.remove'):t('cmp.add')}">⇄</button>
       <span class="price-tag">${priceOf(c)}</span></div>
-    ${c.geo ? `<div class="clinic-mini-map" data-geo="${c.geo[0]},${c.geo[1]}"></div>` : ''}
     <div class="clinic-body">
       <h3>${c.name}</h3>
       <div class="clinic-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)}</div>
       <div class="clinic-tags"><span class="tag">${s.icon} ${svcName(s)}</span>${c.acc ? `<span class="tag">${c.acc}</span>` : ''}${c.partner ? `<span class="tag partner-tag">★ ${t('partner.badge')}</span>` : ''}</div>
       <div class="clinic-foot"><span class="clinic-price">${t('clinics.package')} <b>${priceOf(c)}</b></span><span class="clinic-more">${t('clinics.more')}</span></div>
+      ${c.geo ? `<div class="clinic-mini-map" data-geo="${c.geo[0]},${c.geo[1]}"></div>` : ''}
     </div></div>`;
 }
 function renderFilters() {
