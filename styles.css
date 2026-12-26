@@ -259,6 +259,12 @@ button { font-family:inherit; }
 .clinic-price { font-size:.82rem; color:var(--muted); }
 .clinic-price b { font-size:1.1rem; color:var(--accent); font-weight:700; }
 .clinic-more { font-size:.8rem; font-weight:600; color:var(--accent); }
+.clinic-mini-map { height:130px; background:var(--bg2); border-top:1px solid var(--border); position:relative; }
+.clinic-mini-map .leaflet-container { height:100%; width:100%; background:transparent !important; }
+.featured-card .clinic-mini-map { border-top:none; border-bottom:1px solid var(--border); }
+.mini-pin { background:transparent; border:none; }
+.mini-pin i { display:block; width:14px; height:14px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:var(--accent); border:2.5px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.35); }
+.clinics-hint { text-align:center; color:var(--muted); font-size:.8rem; margin:-24px 0 30px; }
 
 /* ═══════ STEPS ═══════ */
 .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
@@ -382,13 +388,25 @@ button { font-family:inherit; }
 
 /* ═══════ CHAT ═══════ */
 .chat-fab {
-  position:fixed; bottom:26px; right:26px; z-index:150; width:58px; height:58px; border-radius:50%;
-  background:var(--accent); border:none; color:#fff; font-size:1.4rem; cursor:pointer;
-  box-shadow:0 8px 28px color-mix(in srgb, var(--accent) 40%, transparent);
-  transition:transform .3s cubic-bezier(.25,.8,.25,1);
+  position:fixed; bottom:26px; right:26px; z-index:150; width:62px; height:62px; border-radius:50%;
+  background:linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #7c3aed));
+  border:none; color:#fff; font-size:1.45rem; cursor:pointer;
+  box-shadow:0 10px 32px color-mix(in srgb, var(--accent) 45%, transparent);
+  transition:transform .3s cubic-bezier(.25,.8,.25,1); display:flex; align-items:center; justify-content:center;
 }
+.chat-fab::before {
+  content:''; position:absolute; inset:-5px; border-radius:50%;
+  border:2px solid var(--accent); opacity:.55; animation:fabPulse 2.4s ease-out infinite;
+}
+@keyframes fabPulse { 0%{transform:scale(.85);opacity:.6} 100%{transform:scale(1.4);opacity:0} }
 .chat-fab:hover { transform:scale(1.08); }
-.fab-dot { position:absolute; top:3px; right:3px; width:11px; height:11px; border-radius:50%; background:var(--accent3); border:2px solid var(--bg); }
+.chat-fab .fab-label {
+  position:absolute; right:calc(100% + 14px); top:50%; transform:translateY(-50%);
+  background:var(--card); border:1px solid var(--border); color:var(--text);
+  font-weight:700; font-size:.8rem; padding:9px 16px; border-radius:99px; white-space:nowrap;
+  box-shadow:var(--shadow); pointer-events:none; font-family:inherit;
+}
+.fab-dot { position:absolute; top:4px; right:4px; width:11px; height:11px; border-radius:50%; background:var(--accent3); border:2px solid var(--bg); }
 .chat-panel {
   position:fixed; bottom:96px; right:26px; z-index:150; width:min(400px, calc(100vw - 40px));
   height:520px; max-height:72vh; display:flex; flex-direction:column;
@@ -464,7 +482,8 @@ button { font-family:inherit; }
   #compare-count { font-size:.78rem; }
   .chat-panel { left:12px; right:12px; bottom:0; width:auto; height:82vh; border-radius:20px 20px 0 0; }
   .chat-panel.open { border-radius:20px 20px 0 0; }
-  .chat-fab { right:16px; bottom:20px; width:54px; height:54px; font-size:1.2rem; }
+  .chat-fab { right:16px; bottom:20px; width:56px; height:56px; font-size:1.25rem; }
+  .chat-fab .fab-label { display:none; }
   .modal { border-radius:20px; }
   .modal-body { padding:24px 20px 30px; }
   .modal-hero { height:190px; }

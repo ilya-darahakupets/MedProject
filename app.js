@@ -19,8 +19,15 @@ const priceOf = c => {
   if (!c.price) return t('clinics.priceOnRequest');
   return LANG === 'tr' ? c.price + "'den başlayan" : t('clinics.from') + ' ' + c.price;
 };
-const clinicsBy = (serviceId, countryId) => CLINICS.filter(c =>
-  (!serviceId || c.service === serviceId) && (!countryId || c.country === countryId));
+const clinicsBy = (serviceId, countryId, priceBucket) => CLINICS.filter(c =>
+  (!serviceId || c.service === serviceId) && (!countryId || c.country === countryId) &&
+  (!priceBucket || priceBucketOf(c) === priceBucket));
+const priceBucketOf = c => {
+  if (!c.price) return 'request';
+  const n = priceNum(c);
+  if (n == null) return 'request';
+  return n < 5000 ? 'low' : n <= 10000 ? 'mid' : 'high';
+};
 
 /* ═══════════ SMOOTH SCROLL (Lenis) ═══════════ */
 let lenis = null;
@@ -153,6 +160,7 @@ function renderServices() {
 const FEATURED_IDS = [2, 13]; // Memorial Şişli (TR, ЭКО) + Medanta (IN, кардиология)
 function renderFeatured() {
   const list = FEATURED_IDS.map(id => CLINICS.find(c => c.id === id)).filter(Boolean);
+  destroyMiniMaps($('#featured-grid'));
   $('#featured-grid').innerHTML = list.map(c => {
     const s = svc(c.service);
     const d = clinicText(c, 'details');
@@ -160,6 +168,7 @@ function renderFeatured() {
       <div class="featured-img"><img src="${c.img}" alt="${c.name}" loading="lazy">
         <span class="featured-badge">${t('featured.badge')}</span>
         <span class="price-tag">${priceOf(c)}</span></div>
+      ${c.geo ? `<div class="clinic-mini-map" data-geo="${c.geo[0]},${c.geo[1]}"></div>` : ''}
       <div class="featured-body">
         <div class="clinic-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)}</div>
         <h3>${c.name}</h3>
@@ -172,6 +181,7 @@ function renderFeatured() {
   $$('.featured-card').forEach(card =>
     card.addEventListener('click', () => openClinic(+card.dataset.id)));
   staggerAnim('#featured-grid');
+  observeMiniMaps();
 }
 
 /* ═══════════ PRICE COMPARISON ═══════════ */
@@ -222,13 +232,15 @@ function openCountry(id) {
 }
 function renderCountryClinics(countryId, serviceId) {
   const list = clinicsBy(serviceId, countryId);
+  destroyMiniMaps($('#country-clinics'));
   $('#country-clinics').innerHTML = list.map(clinicCard).join('');
   bindClinicCards('#country-clinics');
   staggerAnim('#country-clinics');
+  observeMiniMaps();
 }
 
 /* ═══════════ CLINICS CATALOG ═══════════ */
-let activeService = null, activeCountry = null;
+let activeService = null, activeCountry = null, activePrice = null;
 const cmpSet = new Set();
 
 function clinicCard(c) {
@@ -239,6 +251,7 @@ function clinicCard(c) {
     <div class="clinic-img"><img src="${c.img}" alt="${c.name}" loading="lazy">
       <button class="cmp-btn ${inCmp?'active':''}" data-cmp="${c.id}" title="${inCmp?t('cmp.remove'):t('cmp.add')}">⇄</button>
       <span class="price-tag">${priceOf(c)}</span></div>
+    ${c.geo ? `<div class="clinic-mini-map" data-geo="${c.geo[0]},${c.geo[1]}"></div>` : ''}
     <div class="clinic-body">
       <h3>${c.name}</h3>
       <div class="clinic-loc">📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)}</div>
@@ -252,14 +265,19 @@ function renderFilters() {
       ? `<button class="filter-btn ${activeService===s.id?'active':''}" data-f="service" data-v="${s.id}">${s.icon} ${svcName(s)}</button>` : '').join('');
   const ctrBtns = COUNTRIES.map(c =>
     `<button class="filter-btn ${activeCountry===c.id?'active':''}" data-f="country" data-v="${c.id}">${c.flag} ${ctrName(c)}</button>`).join('');
+  const priceBtns = [['low','filters.pLow'],['mid','filters.pMid'],['high','filters.pHigh'],['request','filters.pRequest']]
+    .map(([v,k]) => `<button class="filter-btn ${activePrice===v?'active':''}" data-f="price" data-v="${v}">${t(k)}</button>`).join('');
   $('#clinic-filters').innerHTML =
     `<div class="filter-label">${t('filters.service')}</div>` +
     `<button class="filter-btn ${!activeService?'active':''}" data-f="service" data-v="">${t('filters.allServices')}</button>` + svcBtns +
     `<div class="filter-label">${t('filters.country')}</div>` +
-    `<button class="filter-btn ${!activeCountry?'active':''}" data-f="country" data-v="">${t('filters.allCountries')}</button>` + ctrBtns;
+    `<button class="filter-btn ${!activeCountry?'active':''}" data-f="country" data-v="">${t('filters.allCountries')}</button>` + ctrBtns +
+    `<div class="filter-label">${t('filters.price')}</div>` +
+    `<button class="filter-btn ${!activePrice?'active':''}" data-f="price" data-v="">${t('filters.allPrices')}</button>` + priceBtns;
   $$('#clinic-filters .filter-btn').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.f === 'service') activeService = b.dataset.v || null;
-    else activeCountry = b.dataset.v || null;
+    else if (b.dataset.f === 'country') activeCountry = b.dataset.v || null;
+    else activePrice = b.dataset.v || null;
     renderFilters(); renderClinics();
   }));
 }
@@ -267,12 +285,14 @@ const staggerAnim = sel =>
   $$(sel + ' .clinic-card, ' + sel + ' .featured-card')
     .forEach((el, i) => { el.style.animationDelay = (i * 45) + 'ms'; });
 function renderClinics() {
-  const list = clinicsBy(activeService, activeCountry);
+  const list = clinicsBy(activeService, activeCountry, activePrice);
+  destroyMiniMaps($('#clinics-grid'));
   $('#clinics-grid').innerHTML = list.length
     ? list.map(clinicCard).join('')
     : `<p class="clinics-empty">${t('clinics.empty')}</p>`;
   bindClinicCards('#clinics-grid');
   staggerAnim('#clinics-grid');
+  observeMiniMaps();
 }
 function bindClinicCards(sel) {
   $$(sel + ' .clinic-card').forEach(card =>
@@ -320,7 +340,7 @@ function openCompare() {
     <h2 style="font-size:1.4rem;margin-bottom:20px">${t('cmp.title')}</h2>
     <div class="compare-wrap"><table class="cmp-table">
       <thead><tr><th></th>${list.map(c =>
-        `<th><div class="cmp-head"><img src="${c.img}" alt=""><b>${c.name}</b><span>${flag(c.country)} ${cityL(c.city)}</span></div></th>`).join('')}
+        `<th><div class="cmp-head"><img src="${c.img}" alt="" loading="lazy"><b>${c.name}</b><span>${flag(c.country)} ${cityL(c.city)}</span></div></th>`).join('')}
       </tr></thead>
       <tbody>${rows.map(([label, fn]) =>
         `<tr><td class="row-head">${label}</td>${list.map(c => `<td>${fn(c)}</td>`).join('')}</tr>`).join('')}
@@ -342,6 +362,40 @@ $('#compare-clear').addEventListener('click', () => { cmpSet.clear(); updateComp
   $$('.clinic-card .cmp-btn').forEach(b => b.classList.remove('active')); });
 $('#compare-close').addEventListener('click', closeCompare);
 $('#compare-modal').addEventListener('click', e => { if (e.target.id === 'compare-modal') closeCompare(); });
+
+/* ═══════════ MINI MAPS (lazy Leaflet per card) ═══════════ */
+const miniIO = hasIO ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { initMiniMap(e.target); miniIO.unobserve(e.target); }
+}), { rootMargin: '250px' }) : null;
+function initMiniMap(el) {
+  if (el._map || !window.L) return;
+  const [lat, lng] = (el.dataset.geo || '').split(',').map(Number);
+  if (!lat || !lng) return;
+  const m = L.map(el, {
+    zoomControl:false, attributionControl:false, dragging:false,
+    scrollWheelZoom:false, doubleClickZoom:false, boxZoom:false,
+    keyboard:false, touchZoom:false
+  }).setView([lat, lng], 14);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(m);
+  L.marker([lat, lng], {
+    icon: L.divIcon({ className:'mini-pin', html:'<i></i>', iconSize:[16,16], iconAnchor:[8,8] })
+  }).addTo(m);
+  el._map = m;
+  requestAnimationFrame(() => m.invalidateSize());
+}
+function destroyMiniMaps(root) {
+  (root || document).querySelectorAll('.clinic-mini-map').forEach(el => {
+    try { el._map?.remove(); } catch (e) {}
+    el._map = null; el.innerHTML = '';
+  });
+}
+function observeMiniMaps() {
+  $$('.clinic-mini-map').forEach(el => {
+    if (el._map) return;
+    if (!miniIO) { initMiniMap(el); return; }
+    miniIO.observe(el);
+  });
+}
 
 /* ═══════════ MAP ═══════════ */
 let mapInstance = null;
@@ -371,7 +425,7 @@ function initMap() {
 }
 setTimeout(() => { initMap(); mapInstance?.invalidateSize(); }, 600);
 function filterClinics(serviceId) {
-  activeService = serviceId; activeCountry = null;
+  activeService = serviceId; activeCountry = null; activePrice = null;
   renderFilters(); renderClinics();
 }
 
@@ -467,7 +521,7 @@ function clinicsMsg(list, headerText) {
     list.map(c => {
       const s = svc(c.service);
       return `<div class="mini-card" data-id="${c.id}">
-        <img src="${c.img}" alt=""><div>
+        <img src="${c.img}" alt="" loading="lazy"><div>
         <b>${c.name}</b>
         <span>📍 ${flag(c.country)} ${cityL(c.city)}, ${ctryName(c.country)} · ${s.icon} ${svcName(s)}</span><br>
         <span class="p">${priceOf(c)}${c.acc ? ' · ' + c.acc : ''}</span>
