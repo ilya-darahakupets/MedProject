@@ -431,6 +431,15 @@ button { font-family:inherit; }
 .msg.clinics .mini-card b { font-size:.84rem; display:block; }
 .msg.clinics .mini-card span { font-size:.74rem; color:var(--muted); }
 .msg.clinics .mini-card .p { color:var(--accent); font-weight:700; font-size:.8rem; }
+.msg.countries { font-size:.8rem; color:var(--muted); padding:6px 4px; }
+.msg.disc { font-size:.76rem; color:var(--muted); opacity:.85; padding:8px 12px; }
+.msg.cmp-mini-msg { background:transparent; border:none; padding:0; max-width:100%; align-self:stretch; }
+.cmp-mini-title { font-weight:700; font-size:.82rem; margin-bottom:8px; }
+.cmp-mini { min-width:0; font-size:.76rem; }
+.cmp-mini th, .cmp-mini td { padding:8px 6px; }
+.cmp-mini-head { cursor:pointer; }
+.cmp-mini-head:hover b { color:var(--accent); }
+.cmp-mini-sub { font-weight:400; font-size:.68rem; color:var(--muted); }
 .chat-quick { display:flex; flex-wrap:wrap; gap:7px; padding:0 18px 10px; }
 .chat-quick button { font-size:.74rem; padding:7px 12px; border-radius:99px; border:1px solid var(--border); background:var(--card); color:var(--muted); cursor:pointer; font-family:inherit; transition:all .25s; }
 .chat-quick button:hover { border-color:var(--accent); color:var(--accent); }

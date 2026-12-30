@@ -535,6 +535,34 @@ function clinicsMsg(list, headerText) {
     mc.addEventListener('click', () => openClinic(+mc.dataset.id)));
 }
 
+function countriesLine(list) {
+  const byC = {};
+  list.forEach(c => { (byC[c.country] = byC[c.country] || []).push(c); });
+  return Object.entries(byC)
+    .map(([cid, arr]) => `${flag(cid)} ${ctryName(cid)} — ${arr.length}`)
+    .join(' · ');
+}
+function compareMsg(list) {
+  const cols = [...list].sort((a, b) => (b.price ? 1 : 0) - (a.price ? 1 : 0)).slice(0, 3);
+  if (cols.length < 2) return;
+  const div = document.createElement('div');
+  div.className = 'msg cmp-mini-msg';
+  div.innerHTML = `<div class="cmp-mini-title">${t('chat.compareTitle')}</div>
+    <div class="compare-wrap"><table class="cmp-table cmp-mini">
+    <thead><tr><th></th>${cols.map(c =>
+      `<th class="cmp-mini-head" data-id="${c.id}"><b>${c.name}</b><br><span class="cmp-mini-sub">${flag(c.country)} ${cityL(c.city)}</span></th>`).join('')}
+    </tr></thead>
+    <tbody>
+      <tr><td class="row-head">${t('cmp.price')}</td>${cols.map(c => `<td>${priceOf(c)}</td>`).join('')}</tr>
+      <tr><td class="row-head">${t('cmp.acc')}</td>${cols.map(c => `<td>${c.acc || '—'}</td>`).join('')}</tr>
+      <tr><td class="row-head">${t('cmp.service')}</td>${cols.map(c => { const s = svc(c.service); return `<td>${s.icon} ${svcName(s)}</td>` }).join('')}</tr>
+    </tbody></table></div>`;
+  $('#chat-messages').appendChild(div);
+  $('#chat-messages').scrollTop = $('#chat-messages').scrollHeight;
+  div.querySelectorAll('.cmp-mini-head').forEach(th =>
+    th.addEventListener('click', () => openClinic(+th.dataset.id)));
+}
+
 function aiReply(text) {
   const { serviceId, countryId } = parseQuery(text);
   const lower = text.toLowerCase();
@@ -554,17 +582,23 @@ function aiReply(text) {
 
   if (serviceId) {
     const s = svc(serviceId);
-    const list = clinicsBy(serviceId, countryId).slice(0, 6);
+    const all = clinicsBy(serviceId, countryId);
+    const list = all.slice(0, 6);
     if (list.length) {
       const where = countryId ? tFill('chat.foundIn', { c: ctryName(countryId) }) : '';
-      addMsg(tFill('chat.found', { s: svcName(s), w: where, n: list.length }));
+      addMsg(tFill('chat.found', { s: svcName(s), w: where, n: all.length }));
+      addMsg(tFill('chat.countries', { list: countriesLine(all) }), 'bot countries');
+      compareMsg(all);
       clinicsMsg(list, tFill('chat.foundLabel', { s: svcName(s), n: list.length }));
+      addMsg(t('chat.disclaimer'), 'bot disc');
       return;
     }
     const anyWhere = clinicsBy(serviceId, null);
     if (anyWhere.length) {
       addMsg(tFill('chat.notHere', { c: ctryName(countryId), s: svcName(s) }));
+      compareMsg(anyWhere);
       clinicsMsg(anyWhere.slice(0, 4), tFill('chat.otherCountries', { s: svcName(s) }));
+      addMsg(t('chat.disclaimer'), 'bot disc');
       return;
     }
   }
@@ -573,6 +607,7 @@ function aiReply(text) {
     const list = clinicsBy(null, countryId).slice(0, 6);
     addMsg(tFill('chat.countryHead', { f: c.flag, c: ctrName(c) }));
     clinicsMsg(list, tFill('chat.allIn', { c: ctrName(c) }));
+    addMsg(t('chat.disclaimer'), 'bot disc');
     return;
   }
   addMsg(t('chat.welcome'));
