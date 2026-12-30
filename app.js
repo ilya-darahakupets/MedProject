@@ -373,11 +373,11 @@ function initMiniMap(el) {
     zoomControl:false, attributionControl:false, dragging:false,
     scrollWheelZoom:false, doubleClickZoom:false, boxZoom:false,
     keyboard:false, touchZoom:false
-  }).setView([lat, lng], 14);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(m);
-  L.marker([lat, lng], {
-    icon: L.divIcon({ className:'mini-pin', html:'<i></i>', iconSize:[16,16], iconAnchor:[8,8] })
+  }).setView([lat, lng], 15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap', maxZoom: 19
   }).addTo(m);
+  L.marker([lat, lng]).addTo(m);
   el._map = m;
   requestAnimationFrame(() => m.invalidateSize());
 }
